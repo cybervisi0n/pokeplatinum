@@ -324,37 +324,20 @@ static const u8 sPocketSizes[POCKET_MAX] = {
     [POCKET_KEY_ITEMS] = KEY_ITEM_POCKET_SIZE
 };
 
-#ifdef SDK_BUILD_ARM
-static const u32 sItemActionFuncs[] = {
-    [ITEM_ACTION_USE] = (u32)ItemActionFunc_Use,
-    [ITEM_ACTION_WALK] = (u32)ItemActionFunc_Use,
-    [ITEM_ACTION_CHECK] = (u32)ItemActionFunc_Use,
-    [ITEM_ACTION_PLANT] = (u32)ItemActionFunc_Use,
-    [ITEM_ACTION_OPEN] = (u32)ItemActionFunc_Use,
-    [ITEM_ACTION_TRASH] = (u32)ItemActionFunc_Trash,
-    [ITEM_ACTION_REGISTER] = (u32)ItemActionFunc_Register,
-    [ITEM_ACTION_DESELECT] = (u32)ItemActionFunc_Deselect,
-    [ITEM_ACTION_GIVE] = (u32)ItemActionFunc_Give,
-    [ITEM_ACTION_CHECK_TAG] = (u32)ItemActionFunc_CheckTag,
-    [ITEM_ACTION_CONFIRM] = (u32)ItemActionFunc_Confirm,
+static const uPtr sItemActionFuncs[] = {
+    [ITEM_ACTION_USE] = (uPtr)ItemActionFunc_Use,
+    [ITEM_ACTION_WALK] = (uPtr)ItemActionFunc_Use,
+    [ITEM_ACTION_CHECK] = (uPtr)ItemActionFunc_Use,
+    [ITEM_ACTION_PLANT] = (uPtr)ItemActionFunc_Use,
+    [ITEM_ACTION_OPEN] = (uPtr)ItemActionFunc_Use,
+    [ITEM_ACTION_TRASH] = (uPtr)ItemActionFunc_Trash,
+    [ITEM_ACTION_REGISTER] = (uPtr)ItemActionFunc_Register,
+    [ITEM_ACTION_DESELECT] = (uPtr)ItemActionFunc_Deselect,
+    [ITEM_ACTION_GIVE] = (uPtr)ItemActionFunc_Give,
+    [ITEM_ACTION_CHECK_TAG] = (uPtr)ItemActionFunc_CheckTag,
+    [ITEM_ACTION_CONFIRM] = (uPtr)ItemActionFunc_Confirm,
     [ITEM_ACTION_CANCEL] = MENU_CANCEL
 };
-#else
-static const u64 sItemActionFuncs[] = {
-    [ITEM_ACTION_USE] = (u64)ItemActionFunc_Use,
-    [ITEM_ACTION_WALK] = (u64)ItemActionFunc_Use,
-    [ITEM_ACTION_CHECK] = (u64)ItemActionFunc_Use,
-    [ITEM_ACTION_PLANT] = (u64)ItemActionFunc_Use,
-    [ITEM_ACTION_OPEN] = (u64)ItemActionFunc_Use,
-    [ITEM_ACTION_TRASH] = (u64)ItemActionFunc_Trash,
-    [ITEM_ACTION_REGISTER] = (u64)ItemActionFunc_Register,
-    [ITEM_ACTION_DESELECT] = (u64)ItemActionFunc_Deselect,
-    [ITEM_ACTION_GIVE] = (u64)ItemActionFunc_Give,
-    [ITEM_ACTION_CHECK_TAG] = (u64)ItemActionFunc_CheckTag,
-    [ITEM_ACTION_CONFIRM] = (u64)ItemActionFunc_Confirm,
-    [ITEM_ACTION_CANCEL] = MENU_CANCEL
-};
-#endif
 
 // clang-format off
 static const u16 sItemSpriteBoxTiles[] = {
@@ -2100,11 +2083,7 @@ static void ToggleHideItemSprite(BagController *controller, u8 hide)
     Bg_ScheduleTilemapTransfer(controller->bgConfig, BG_LAYER_MAIN_1);
 }
 
-#ifdef SDK_BUILD_ARM
-const u32 BagApplication_GetItemActionFunc(enum ItemAction action)
-#else
-const u64 BagApplication_GetItemActionFunc(enum ItemAction action)
-#endif
+const uPtr BagApplication_GetItemActionFunc(enum ItemAction action)
 {
     return sItemActionFuncs[action];
 }

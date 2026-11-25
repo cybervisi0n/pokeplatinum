@@ -294,17 +294,10 @@ void CommManager_ResetUndergroundServer(void)
 BOOL CommManager_IsConnectingUnderground(void)
 {
     int i;
-    #ifdef SDK_BUILD_ARM
-    u32 connectFunctions[] = {
-        (u32)CommTask_ConnectUndergroundClient, (u32)CommTask_ConnectUndergroundServer, 0
+    uPtr connectFunctions[] = {
+        (uPtr)CommTask_ConnectUndergroundClient, (uPtr)CommTask_ConnectUndergroundServer, 0
     };
-    u32 task = (u32)sCommMan->task;
-    #else
-    u64 connectFunctions[] = {
-        (u64)CommTask_ConnectUndergroundClient, (u64)CommTask_ConnectUndergroundServer, 0
-    };
-    u64 task = (u64)sCommMan->task;
-    #endif
+    uPtr task = (uPtr)sCommMan->task;
 
     if (sCommMan == NULL) {
         return FALSE;

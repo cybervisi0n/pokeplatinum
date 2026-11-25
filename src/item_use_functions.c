@@ -167,31 +167,15 @@ static const ItemUseFuncDat sItemUseFuncs[] = {
 };
 // clang-format on
 
-#ifdef SDK_BUILD_ARM
-u32 ItemUseFunction_Get(u16 funcType, u16 functionIdx)
-#else
-u64 ItemUseFunction_Get(u16 funcType, u16 functionIdx)
-#endif
+uPtr ItemUseFunction_Get(u16 funcType, u16 functionIdx)
 {
     if (funcType == ITEM_FUNC_USE_FROM_MENU) {
-        #ifdef SDK_BUILD_ARM
-        return (u32)sItemUseFuncs[functionIdx].useItemFromMenuFunc;
-        #else
-        return (u64)sItemUseFuncs[functionIdx].useItemFromMenuFunc;
-        #endif
+        return (uPtr)sItemUseFuncs[functionIdx].useItemFromMenuFunc;
     } else if (funcType == ITEM_FUNC_USE_IN_FIELD) {
-        #ifdef SDK_BUILD_ARM
-        return (u32)sItemUseFuncs[functionIdx].useItemInFieldFunc;
-        #else
-        return (u64)sItemUseFuncs[functionIdx].useItemInFieldFunc;
-        #endif
+        return (uPtr)sItemUseFuncs[functionIdx].useItemInFieldFunc;
     }
 
-    #ifdef SDK_BUILD_ARM
-    return (u32)sItemUseFuncs[functionIdx].canUseItemFunc;
-    #else
-    return (u64)sItemUseFuncs[functionIdx].canUseItemFunc;
-    #endif
+    return (uPtr)sItemUseFuncs[functionIdx].canUseItemFunc;
 }
 
 void ItemUseContext_Init(FieldSystem *fieldSystem, ItemUseContext *ctxOut)
