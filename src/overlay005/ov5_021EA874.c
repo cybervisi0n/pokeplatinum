@@ -133,7 +133,7 @@ static const WindowTemplate Unk_ov5_021FAF00 = {
 static BOOL ov5_021EA9BC(UnkStruct_ov5_021EAE78 *param0)
 {
     if (Text_IsPrinterActive(param0->unk_40) == 0) {
-        param0->unk_44 = Menu_MakeYesNoChoice(param0->fieldSystem->bgConfig, &Unk_ov5_021FAF00, 1024 - (18 + 12) - 9, 11, 4);
+        param0->unk_44 = Menu_MakeYesNoChoice(param0->fieldSystem->bgConfig, &Unk_ov5_021FAF00, 1024 - (18 + 12) - 9, 11, HEAP_ID_FIELD1);
         param0->unk_48 = 3;
     }
 
@@ -177,7 +177,7 @@ static BOOL ov5_021EA9F8(UnkStruct_ov5_021EAE78 *param0)
 static BOOL ov5_021EAA6C(UnkStruct_ov5_021EAE78 *param0)
 {
     if (Text_IsPrinterActive(param0->unk_40) == 0) {
-        param0->unk_44 = Menu_MakeYesNoChoice(param0->fieldSystem->bgConfig, &Unk_ov5_021FAF00, 1024 - (18 + 12) - 9, 11, 4);
+        param0->unk_44 = Menu_MakeYesNoChoice(param0->fieldSystem->bgConfig, &Unk_ov5_021FAF00, 1024 - (18 + 12) - 9, 11, HEAP_ID_FIELD1);
         param0->unk_48 = 5;
     }
 
@@ -191,9 +191,9 @@ static BOOL ov5_021EAAA8(UnkStruct_ov5_021EAE78 *param0)
     String *v2;
     int v3;
     #ifdef SDK_BUILD_ARM
-    int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, 4);
+    int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
     #else
-    u64 v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, 4);
+    u64 v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
     #endif
 
     if (v4 == MENU_NOTHING_CHOSEN) {
@@ -213,7 +213,7 @@ static BOOL ov5_021EAAA8(UnkStruct_ov5_021EAE78 *param0)
 static BOOL ov5_021EAAEC(UnkStruct_ov5_021EAE78 *param0)
 {
     if (Text_IsPrinterActive(param0->unk_40) == 0) {
-        param0->unk_44 = Menu_MakeYesNoChoice(param0->fieldSystem->bgConfig, &Unk_ov5_021FAF00, 1024 - (18 + 12) - 9, 11, 4);
+        param0->unk_44 = Menu_MakeYesNoChoice(param0->fieldSystem->bgConfig, &Unk_ov5_021FAF00, 1024 - (18 + 12) - 9, 11, HEAP_ID_FIELD1);
         param0->unk_48 = 7;
     }
 
@@ -227,9 +227,9 @@ static BOOL ov5_021EAB28(UnkStruct_ov5_021EAE78 *param0)
     String *v2;
     int v3;
     #ifdef SDK_BUILD_ARM
-    int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, 4);
+    int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
     #else
-    u64 v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, 4);
+    u64 v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
     #endif
 
     if (v4 == MENU_NOTHING_CHOSEN) {
@@ -354,7 +354,7 @@ static BOOL ov5_021EAC44(UnkStruct_ov5_021EAE78 *param0)
 static BOOL ov5_021EACFC(UnkStruct_ov5_021EAE78 *param0)
 {
     if (Text_IsPrinterActive(param0->unk_40) == 0) {
-        param0->unk_44 = Menu_MakeYesNoChoice(param0->fieldSystem->bgConfig, &Unk_ov5_021FAF00, 1024 - (18 + 12) - 9, 11, 4);
+        param0->unk_44 = Menu_MakeYesNoChoice(param0->fieldSystem->bgConfig, &Unk_ov5_021FAF00, 1024 - (18 + 12) - 9, 11, HEAP_ID_FIELD1);
         param0->unk_48 = 11;
     }
 

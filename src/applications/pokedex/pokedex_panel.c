@@ -1,7 +1,8 @@
 #include "applications/pokedex/pokedex_panel.h"
 
 #include <nitro.h>
-#include <string.h>
+
+#include "heap.h"
 
 #ifndef SDK_BUILD_ARM
 #include "heap.h"
