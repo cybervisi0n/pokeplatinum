@@ -1241,7 +1241,7 @@ static u8 ProcessItemListMenuInput(BagController *interface)
         }
     }
 
-    menu_selection_t selectedItem = ListMenu_ProcessInput(interface->itemList);
+    MenuSelection selectedItem = ListMenu_ProcessInput(interface->itemList);
     u16 newCursorScroll, newCursorPos;
     ListMenu_GetListAndCursorPos(interface->itemList, &newCursorScroll, &newCursorPos);
 
