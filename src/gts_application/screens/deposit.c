@@ -754,11 +754,7 @@ static int GTSDeposit_ShowConfirmationMenu(GTSApplicationState *appState)
 
 static int GTSDeposit_HandleConfirmationInput(GTSApplicationState *appState)
 {
-    #ifdef SDK_BUILD_ARM
-    int input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
-    #else
-    u64 input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
-    #endif
+    MenuSelection input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (input != MENU_NOTHING_CHOSEN) {
         if (input == MENU_CANCEL) {
@@ -1248,18 +1244,10 @@ void GTS_SetSelectedCountry(GTSApplicationState *appState, int selectedCountryIn
     }
 }
 
-#ifdef SDK_BUILD_ARM
-u32 GTS_ProcessListMenuInput(ListMenu *menu, u16 *input)
-#else
-u64 GTS_ProcessListMenuInput(ListMenu *menu, u16 *input)
-#endif
+MenuSelection GTS_ProcessListMenuInput(ListMenu *menu, u16 *input)
 {
     u16 pos;
-    #ifdef SDK_BUILD_ARM
-    u32 menuInput = ListMenu_ProcessInput(menu);
-    #else
-    u64 menuInput = ListMenu_ProcessInput(menu);
-    #endif
+    MenuSelection menuInput = ListMenu_ProcessInput(menu);
 
     ListMenu_CalcTrueCursorPos(menu, &pos);
 

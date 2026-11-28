@@ -973,11 +973,7 @@ static void ProcessStateTransitionMenuInput(ApplicationManager *appMan, enum Mys
     MysteryGiftAppData *appData = ApplicationManager_Data(appMan);
     static StateTransitionFuncPtr optionStateTransitionFunc;
 
-    #ifdef SDK_BUILD_ARM
-    u32 input = ListMenu_ProcessInput(appData->listMenu);
-    #else
-    u64 input = ListMenu_ProcessInput(appData->listMenu);
-    #endif
+    MenuSelection input = ListMenu_ProcessInput(appData->listMenu);
 
     switch (input) {
     case MENU_NOTHING_CHOSEN:
