@@ -7,8 +7,6 @@
 #include "menu_cursor.h"
 #include "string_list.h"
 
-typedef uPtr MenuSelection;
-
 enum MenuAction {
     MENU_ACTION_NONE = 0,
     MENU_ACTION_MOVE_UP,

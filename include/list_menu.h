@@ -100,7 +100,7 @@ struct ListMenu {
 };
 
 ListMenu *ListMenu_New(const ListMenuTemplate *template, u16 startListPos, u16 startCursorPos, u8 heapID);
-list_index_t ListMenu_ProcessInput(ListMenu *menu);
+MenuSelection ListMenu_ProcessInput(ListMenu *menu);
 void ListMenu_Free(ListMenu *menu, u16 *outListPos, u16 *outCursorPos);
 void ListMenu_Draw(ListMenu *menu);
 void ListMenu_SetTextColors(ListMenu *menu, u8 fg, u8 bg, u8 shadow);
@@ -109,7 +109,7 @@ void ListMenu_SetAltTextColors(ListMenu *menu, u8 fg, u8 bg, u8 shadow);
 void ListMenu_CalcTrueCursorPos(ListMenu *menu, u16 *outPos);
 void ListMenu_GetListAndCursorPos(ListMenu *menu, u16 *outListPos, u16 *outCursorPos);
 u8 ListMenu_GetLastAction(ListMenu *menu);
-list_index_t ListMenu_GetIndexOfChoice(ListMenu *menu, u16 choice);
+MenuSelection ListMenu_GetIndexOfChoice(ListMenu *menu, u16 choice);
 uPtr ListMenu_GetAttribute(ListMenu *menu, u8 attribute);
 void ListMenu_SetChoices(ListMenu *menu, StringList *choices);
 
