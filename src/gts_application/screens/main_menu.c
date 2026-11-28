@@ -494,11 +494,7 @@ static int GTSMainMenu_ShowConfirmationMenu(GTSApplicationState *appState)
 
 static int GTSMainMenu_HandleConfirmationMenu(GTSApplicationState *appState)
 {
-    #ifdef SDK_BUILD_ARM
-    int input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
-    #else
-    u64 input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
-    #endif
+    MenuSelection input = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_62);
 
     if (input != MENU_NOTHING_CHOSEN) {
         if (input == MENU_CANCEL) {

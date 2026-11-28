@@ -77,15 +77,9 @@ static void CommClubMan_SetTask(CommClubManTaskFunc param0);
 static void CommClubMan_PrintMessage(int param0, BOOL param1);
 static void CommClubMan_StartBattleClient(CommClubManager *param0);
 static void CommClubMan_StartBattleServer(CommClubManager *param0);
-#ifdef SDK_BUILD_ARM
-static void ov7_02249C44(ListMenu *param0, u32 param1, u8 param2);
-static void ov7_02249C64(ListMenu *param0, u32 param1, u8 param2);
-static void ov7_02249C94(ListMenu *param0, u32 param1, u8 param2);
-#else
-static void ov7_02249C44(ListMenu *param0, u64 param1, u8 param2);
-static void ov7_02249C64(ListMenu *param0, u64 param1, u8 param2);
-static void ov7_02249C94(ListMenu *param0, u64 param1, u8 param2);
-#endif
+static void ov7_02249C44(ListMenu *param0, MenuSelection param1, u8 param2);
+static void ov7_02249C64(ListMenu *param0, MenuSelection param1, u8 param2);
+static void ov7_02249C94(ListMenu *param0, MenuSelection param1, u8 param2);
 static void CommClubMan_PrintChooseJoinMsg(CommClubManager *param0);
 static void CommClubMan_DisplayPersonalTrainerInfo(CommClubManager *param0);
 static void ov7_02249F54(SysTask *param0, void *param1);
@@ -300,11 +294,7 @@ static const ListMenuTemplate Unk_ov7_0224ED34 = {
     NULL
 };
 
-#ifdef SDK_BUILD_ARM
-static void ov7_02249C44(ListMenu *param0, u32 param1, u8 param2)
-#else
-static void ov7_02249C44(ListMenu *param0, u64 param1, u8 param2)
-#endif
+static void ov7_02249C44(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     sCommClubMan->unk_98 = 1;
 
@@ -313,22 +303,14 @@ static void ov7_02249C44(ListMenu *param0, u64 param1, u8 param2)
     }
 }
 
-#ifdef SDK_BUILD_ARM
-static void ov7_02249C64(ListMenu *param0, u32 param1, u8 param2)
-#else
-static void ov7_02249C64(ListMenu *param0, u64 param1, u8 param2)
-#endif
+static void ov7_02249C64(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     for (int v0 = 0; v0 < ListMenu_GetAttribute(param0, 3); v0++) {
         ov7_02249C94(param0, 0, v0);
     }
 }
 
-#ifdef SDK_BUILD_ARM
-static void ov7_02249C94(ListMenu *param0, u32 param1, u8 param2)
-#else
-static void ov7_02249C94(ListMenu *param0, u64 param1, u8 param2)
-#endif
+static void ov7_02249C94(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     int v0 = sub_02033808();
     u16 cnt = 0;
@@ -457,11 +439,7 @@ static void ov7_02249F54(SysTask *task, void *data)
 
 static void ov7_02249FFC(SysTask *task, void *param1)
 {
-    #ifdef SDK_BUILD_ARM
-    u32 v0;
-    #else
-    u64 v0;
-    #endif
+    MenuSelection v0;
     int v1;
     CommClubManager *commClubMan = (CommClubManager *)param1;
 
@@ -615,11 +593,7 @@ static void CommClubTask_WaitConfirmLeaveGroup(SysTask *task, void *data)
 static void CommClubTask_LeaveGroup(SysTask *task, void *data)
 {
     CommClubManager *v0 = data;
-    #ifdef SDK_BUILD_ARM
-    u32 v1;
-    #else
-    u64 v1;
-    #endif
+    MenuSelection v1;
 
     if (ov7_0224A244(task, data)) {
         Menu_DestroyForExit(v0->unk_60, HEAP_ID_FIELD1);
@@ -881,11 +855,7 @@ static void ov7_0224A72C(SysTask *task, void *param1)
 static void ov7_0224A7D0(SysTask *task, void *param1)
 {
     CommClubManager *commClubMan = (CommClubManager *)param1;
-    #ifdef SDK_BUILD_ARM
-    u32 v1 = MENU_NOTHING_CHOSEN;
-    #else
-    u64 v1 = MENU_NOTHING_CHOSEN;
-    #endif
+    MenuSelection v1 = MENU_NOTHING_CHOSEN;
     int v2;
 
     ov7_0224A64C(commClubMan);
@@ -985,11 +955,7 @@ static void ov7_0224A7D0(SysTask *task, void *param1)
 static void ov7_0224A97C(SysTask *task, void *param1)
 {
     CommClubManager *commClubMan = (CommClubManager *)param1;
-    #ifdef SDK_BUILD_ARM
-    u32 v1 = 0xffffffff;
-    #else
-    u64 v1 = MENU_NOTHING_CHOSEN;
-    #endif
+    MenuSelection v1 = MENU_NOTHING_CHOSEN;
     int v2;
 
     ov7_0224A64C(commClubMan);
@@ -1175,11 +1141,7 @@ static void ov7_0224AC48(SysTask *task, void *param1)
 static void ov7_0224ACA4(SysTask *task, void *param1)
 {
     CommClubManager *commClubMan = (CommClubManager *)param1;
-    #ifdef SDK_BUILD_ARM
-    u32 v1 = 0xffffffff;
-    #else
-    u64 v1 = MENU_NOTHING_CHOSEN;
-    #endif
+    MenuSelection v1 = MENU_NOTHING_CHOSEN;
     int v2;
 
     ov7_0224A64C(commClubMan);
@@ -1344,11 +1306,7 @@ static void ov7_0224AE78(SysTask *task, void *param1)
 static void ov7_0224AECC(SysTask *task, void *param1)
 {
     CommClubManager *commClubMan = (CommClubManager *)param1;
-    #ifdef SDK_BUILD_ARM
-    u32 v1 = MENU_NOTHING_CHOSEN;
-    #else
-    u64 v1 = MENU_NOTHING_CHOSEN;
-    #endif
+    MenuSelection v1 = MENU_NOTHING_CHOSEN;
 
     ov7_0224A64C(commClubMan);
 

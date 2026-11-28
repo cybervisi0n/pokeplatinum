@@ -116,13 +116,8 @@ static void LoadCurrentPocketItemNames(BagController *controller);
 static void LimitItemListScroll(u16 *cursorScroll, u16 *cursorPos, u8 numEntries);
 static void RestrictItemListCursor(u16 *cursorScroll, u16 *cursorPos, u8 numEntries, u8 numVisibleSlots);
 static void CreateItemListMenu(BagController *controller, u16 initialScroll, u16 initialPos);
-#ifdef SDK_BUILD_ARM
-static void ItemListMenuCursorCB(ListMenu *menu, u32 index, u8 onInit);
-static void ItemListMenuPrintCB(ListMenu *menu, u32 index, u8 yOffset);
-#else
-static void ItemListMenuCursorCB(ListMenu *menu, u64 index, u8 onInit);
-static void ItemListMenuPrintCB(ListMenu *menu, u64 index, u8 yOffset);
-#endif
+static void ItemListMenuCursorCB(ListMenu *menu, MenuSelection index, u8 onInit);
+static void ItemListMenuPrintCB(ListMenu *menu, MenuSelection index, u8 yOffset);
 static void FreeItemListMenu(BagController *controller);
 static void CountAccessiblePockets(BagController *controller);
 static void CalcPocketSelectorIconsPos(BagController *controller);
@@ -1087,11 +1082,7 @@ static void CreateItemListMenu(BagController *controller, u16 initialScroll, u16
     Window_ScheduleCopyToVRAM(&controller->windows[BAG_UI_WINDOW_ITEM_LIST]);
 }
 
-#ifdef SDK_BUILD_ARM
-static void ItemListMenuCursorCB(ListMenu *menu, u32 index, u8 onInit)
-#else
-static void ItemListMenuCursorCB(ListMenu *menu, u64 index, u8 onInit)
-#endif
+static void ItemListMenuCursorCB(ListMenu *menu, MenuSelection index, u8 onInit)
 {
     BagController *controller = (BagController *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
 
@@ -1138,11 +1129,7 @@ static void ItemListMenuCursorCB(ListMenu *menu, u64 index, u8 onInit)
     }
 }
 
-#ifdef SDK_BUILD_ARM
-static void ItemListMenuPrintCB(ListMenu *menu, u32 index, u8 yOffset)
-#else
-static void ItemListMenuPrintCB(ListMenu *menu, u64 index, u8 yOffset)
-#endif
+static void ItemListMenuPrintCB(ListMenu *menu, MenuSelection index, u8 yOffset)
 {
     BagController *controller = (BagController *)ListMenu_GetAttribute(menu, LIST_MENU_PARENT);
     BagApplicationPocket *pocket = &controller->bagCtx->accessiblePockets[controller->bagCtx->currPocketIdx];
@@ -1849,11 +1836,7 @@ static u8 ProcessItemListInput_MovingItem(BagController *controller)
         return TRUE;
     }
 
-    #ifdef SDK_BUILD_ARM
-    u32 selectedItem = ListMenu_ProcessInput(controller->itemList);
-    #else
-    u64 selectedItem = ListMenu_ProcessInput(controller->itemList);
-    #endif
+    MenuSelection selectedItem = ListMenu_ProcessInput(controller->itemList);
     u16 cursorScroll, cursorPos;
     ListMenu_GetListAndCursorPos(controller->itemList, &cursorScroll, &cursorPos);
 
@@ -2029,11 +2012,7 @@ static int ProcessMenuInput_SelectAction(BagController *controller)
         return BAG_APP_STATE_WAIT_SELECT_ITEM_ACTION;
     }
 
-    #ifdef SDK_BUILD_ARM
-    u32 selectedOption = Menu_ProcessInput(controller->menu);
-    #else
-    u64 selectedOption = Menu_ProcessInput(controller->menu);
-    #endif
+    MenuSelection selectedOption = Menu_ProcessInput(controller->menu);
 
     if (selectedOption == MENU_NOTHING_CHOSEN) {
         if (CheckDialButtonPressed(controller) == TRUE) {
@@ -2209,11 +2188,7 @@ static int TMHMUseTask(BagController *controller)
         controller->itemUseTaskState = 3;
         break;
     case 3: {
-        #ifdef SDK_BUILD_ARM
-        u32 selected;
-        #else
-        u64 selected;
-        #endif
+        MenuSelection selected;
 
         if (CheckDialScroll_Menu(controller) == TRUE) {
             break;
@@ -2435,11 +2410,7 @@ static int ProcessMenuInput_ConfirmTrash(BagController *controller)
         return BAG_APP_STATE_CONFIRM_TRASH;
     }
 
-    #ifdef SDK_BUILD_ARM
-    u32 selectedOption;
-    #else
-    u64 selectedOption;
-    #endif
+    MenuSelection selectedOption;
     if (CheckDialButtonPressed(controller) == TRUE) {
         selectedOption = Menu_ProcessExternalInputAndHandleExit(controller->menu, MENU_INPUT_CONFIRM, HEAP_ID_BAG);
         controller->dialButtonAnimStep = 1;
@@ -2777,11 +2748,7 @@ static int ProcessMenuInput_ConfirmSale(BagController *interface)
         return BAG_APP_STATE_CONFIRM_SALE;
     }
 
-    #ifdef SDK_BUILD_ARM
-    u32 selected;
-    #else
-    u64 selected;
-    #endif
+    MenuSelection selected;
     if (CheckDialButtonPressed(interface) == TRUE) {
         selected = Menu_ProcessExternalInputAndHandleExit(interface->menu, MENU_INPUT_CONFIRM, HEAP_ID_BAG);
         interface->dialButtonAnimStep = 1;

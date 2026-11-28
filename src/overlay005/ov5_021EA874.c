@@ -54,11 +54,7 @@ typedef struct {
 
 static void ov5_021EAE78(UnkStruct_ov5_021EAE78 *param0, int param1);
 static void ov5_021EAF1C(UnkStruct_ov5_021EAE78 *param0);
-#ifdef SDK_BUILD_ARM
-static void ov5_021EAF90(ListMenu *param0, u32 param1, u8 param2);
-#else
-static void ov5_021EAF90(ListMenu *param0, u64 param1, u8 param2);
-#endif
+static void ov5_021EAF90(ListMenu *param0, MenuSelection param1, u8 param2);
 
 static BOOL ov5_021EA874(UnkStruct_ov5_021EAE78 *param0)
 {
@@ -145,11 +141,7 @@ static BOOL ov5_021EA9F8(UnkStruct_ov5_021EAE78 *param0)
     DWCFriendData *v0;
     String *v1;
     int v2;
-    #ifdef SDK_BUILD_ARM
-    int v3 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
-    #else
-    u64 v3 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
-    #endif
+    MenuSelection v3 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
 
     if (v3 == MENU_NOTHING_CHOSEN) {
         return 0;
@@ -190,11 +182,7 @@ static BOOL ov5_021EAAA8(UnkStruct_ov5_021EAE78 *param0)
     DWCFriendData *v1;
     String *v2;
     int v3;
-    #ifdef SDK_BUILD_ARM
-    int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
-    #else
-    u64 v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
-    #endif
+    MenuSelection v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
 
     if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
@@ -226,11 +214,7 @@ static BOOL ov5_021EAB28(UnkStruct_ov5_021EAE78 *param0)
     DWCFriendData *v1;
     String *v2;
     int v3;
-    #ifdef SDK_BUILD_ARM
-    int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
-    #else
-    u64 v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
-    #endif
+    MenuSelection v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
 
     if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
@@ -311,11 +295,7 @@ static BOOL ov5_021EAB58(UnkStruct_ov5_021EAE78 *param0)
 static BOOL ov5_021EAC44(UnkStruct_ov5_021EAE78 *param0)
 {
     TrainerInfo *v0;
-    #ifdef SDK_BUILD_ARM
-    int v1 = ListMenu_ProcessInput(param0->unk_04);
-    #else
-    u64 v1 = ListMenu_ProcessInput(param0->unk_04);
-    #endif
+    MenuSelection v1 = ListMenu_ProcessInput(param0->unk_04);
 
     switch (v1) {
     case MENU_NOTHING_CHOSEN:
@@ -367,11 +347,7 @@ static BOOL ov5_021EAD38(UnkStruct_ov5_021EAE78 *param0)
     TrainerInfo *v1;
     DWCFriendData *v2;
     String *v3;
-    #ifdef SDK_BUILD_ARM
-    int v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
-    #else
-    u64 v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
-    #endif
+    MenuSelection v4 = Menu_ProcessInputAndHandleExit(param0->unk_44, HEAP_ID_FIELD1);
 
     if (v4 == MENU_NOTHING_CHOSEN) {
         return 0;
@@ -501,11 +477,7 @@ void ov5_021EAF50(FieldSystem *fieldSystem)
     }
 }
 
-#ifdef SDK_BUILD_ARM
-static void ov5_021EAF90(ListMenu *param0, u32 param1, u8 param2)
-#else
-static void ov5_021EAF90(ListMenu *param0, u64 param1, u8 param2)
-#endif
+static void ov5_021EAF90(ListMenu *param0, MenuSelection param1, u8 param2)
 {
     if (param2 == 0) {
         Sound_PlayEffect(SE_CONFIRM_sseq_3);

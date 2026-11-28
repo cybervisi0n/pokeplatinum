@@ -406,11 +406,7 @@ static int WifiBattleTower_State_InitialPrompt(WifiBattleTowerAppState *appState
 
 static int WifiBattleTower_State_InitialYesNoMenu(WifiBattleTowerAppState *appState)
 {
-    #ifdef SDK_BUILD_ARM
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #else
-    u64 menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #endif
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
     if (menuSelection != MENU_NOTHING_CHOSEN) {
         if (menuSelection == MENU_CANCEL) {
@@ -437,11 +433,7 @@ static int WifiBattleTower_State_ConnectedPrompt(WifiBattleTowerAppState *appSta
 
 static int WifiBattleTower_State_ConnectedYesNoMenu(WifiBattleTowerAppState *appState)
 {
-    #ifdef SDK_BUILD_ARM
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #else
-    u64 menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #endif
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
     if (menuSelection != MENU_NOTHING_CHOSEN) {
         if (menuSelection == MENU_CANCEL) {
@@ -1344,11 +1336,7 @@ static int WifiBattleTower_State_ExitPrompt(WifiBattleTowerAppState *appState)
 
 static int WifiBattleTower_State_ExitYesNo(WifiBattleTowerAppState *appState)
 {
-    #ifdef SDK_BUILD_ARM
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #else
-    u64 menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #endif
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
     if (menuSelection != MENU_NOTHING_CHOSEN) {
         if (menuSelection == MENU_CANCEL) {
@@ -1372,11 +1360,7 @@ static int WifiBattleTower_State_ExitMatchListPrompt(WifiBattleTowerAppState *ap
 
 static int WifiBattleTower_State_ExitMatchListYesNo(WifiBattleTowerAppState *appState)
 {
-    #ifdef SDK_BUILD_ARM
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #else
-    u64 menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #endif
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
     if (menuSelection != MENU_NOTHING_CHOSEN) {
         if (menuSelection == MENU_CANCEL) {
@@ -1434,11 +1418,7 @@ static int WifiBattleTower_State_EndSession(WifiBattleTowerAppState *appState)
 
 static int WifiBattleTower_State_DisconnectYesNo(WifiBattleTowerAppState *appState)
 {
-    #ifdef SDK_BUILD_ARM
-    int menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #else
-    u64 menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
-    #endif
+    MenuSelection menuSelection = Menu_ProcessInputAndHandleExit(appState->yesNoMenu, HEAP_ID_68);
 
     if (menuSelection != MENU_NOTHING_CHOSEN) {
         if (menuSelection == MENU_CANCEL) {

@@ -258,11 +258,7 @@ static BOOL sub_0209A0F4(UnkStruct_02099DFC *param0)
         }
         break;
     case 1: {
-        #ifdef SDK_BUILD_ARM
-        u32 v1 = Menu_ProcessInputAndHandleExit(param0->unk_2C, param0->heapID);
-        #else
-        u64 v1 = Menu_ProcessInputAndHandleExit(param0->unk_2C, param0->heapID);
-        #endif
+        MenuSelection v1 = Menu_ProcessInputAndHandleExit(param0->unk_2C, param0->heapID);
 
         switch (v1) {
         case MENU_YES:
@@ -280,11 +276,7 @@ static BOOL sub_0209A0F4(UnkStruct_02099DFC *param0)
         }
         break;
     case 3: {
-        #ifdef SDK_BUILD_ARM
-        u32 v2 = Menu_ProcessInputAndHandleExit(param0->unk_2C, param0->heapID);
-        #else
-        u64 v2 = Menu_ProcessInputAndHandleExit(param0->unk_2C, param0->heapID);
-        #endif
+        MenuSelection v2 = Menu_ProcessInputAndHandleExit(param0->unk_2C, param0->heapID);
 
         switch (v2) {
         case MENU_YES:

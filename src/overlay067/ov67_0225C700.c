@@ -210,11 +210,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         }
         break;
     case 3: {
-        #ifdef SDK_BUILD_ARM
-        u32 v2;
-        #else
-        u64 v2;
-        #endif
+        MenuSelection v2;
         v2 = Menu_ProcessInputAndHandleExit(v0->unk_D0, HEAP_ID_112);
 
         switch (v2) {
@@ -322,11 +318,7 @@ int ov67_0225C820(ApplicationManager *appMan, int *param1)
         (*param1)++;
         break;
     case 12: {
-        #ifdef SDK_BUILD_ARM
-        u32 v11;
-        #else
-        u64 v11;
-        #endif
+        MenuSelection v11;
         v11 = Menu_ProcessInputAndHandleExit(v0->unk_D0, HEAP_ID_112);
 
         switch (v11) {
