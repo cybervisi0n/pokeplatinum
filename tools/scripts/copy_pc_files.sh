@@ -26,6 +26,16 @@ else
     cp -u /ucrt64/bin/libenet-7.dll $OUTPUTDIR/libenet-7.dll
     cp -u /ucrt64/bin/libgcc_s_seh-1.dll $OUTPUTDIR/libgcc_s_seh-1.dll
     cp -u /ucrt64/bin/libstdc++-6.dll $OUTPUTDIR/libstdc++-6.dll
+
+    # Check for SDL3 dll (used by SDL2_compat)
+    # Download it if not present
+    if [ ! -f $OUTPUTDIR/SDL3.dll ]; then
+      echo "No SDL3 found!"
+      wget https://github.com/libsdl-org/SDL/releases/download/release-3.4.20/SDL3-3.4.20-win32-x64.zip -O $OUTPUTDIR/SDL3.zip
+      unzip -j $OUTPUTDIR/SDL3.zip "SDL3.dll" $OUTPUTDIR/
+      rm -f SDL3.zip
+    fi
+
   else
     mkdir -p $OUTPUTDIR/$3.AppDir
     mkdir -p $OUTPUTDIR/$3.AppDir/usr/bin
