@@ -5,14 +5,10 @@
 
 #include "savedata.h"
 
-#ifndef SDK_BUILD_ARM
-#include <nitro/types.h>
-#endif
-
 #define POFFIN_NONE 0xFFFF
 #define MAX_POFFINS 100
 
-typedef struct _Poffin {
+typedef struct Poffin {
     union {
         struct PoffinInner {
             u8 type;
