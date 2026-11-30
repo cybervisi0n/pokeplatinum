@@ -181,6 +181,12 @@ link_args = [
     '--verbose',
     '-Wl,-Map=main.map'
 ]
+elif (build_target == 'orbis')
+link_args = [
+    '-pie',
+    '-Wl,--script',
+    meson.global_source_root() + '/orbis/link.x'
+]
 elif (build_target == 'prospero')
 link_args = [
     '-nostartfiles',
