@@ -118,6 +118,28 @@ jobs:
           name: release_ounce
           path: build_ounce/release_ounce
 
+  build_orbis:
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Install Software
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends fuse git python3 wget zip
+
+      - name: Checkout Repo
+        uses: actions/checkout@v6
+
+      - name: Install Metroskrew
+        run: ./drun.sh make skrew
+
+      - name: Install Orbis Dependencies
+        run: ./drun.sh make orbis-deps
+
+      - name: Build (Orbis)
+        run: ./drun.sh make orbis
+
   build_prospero:
     permissions:
       contents: write
