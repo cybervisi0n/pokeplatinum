@@ -16,6 +16,8 @@ Generative AI/LLM shortcuts were **not** used in the creation of this project an
 * WiFi support through the Poke Classic Network (BETA)
 * Compile and debug any of the supported build targets from the same source tree
 * Settings menu: Press F1 or left stick on a gamepad to open
+* GBA Slot-2 Functionality
+* * Place a GBA ROM and its corresponding .sav file in the ctrdg/ folder and select the ROM using the settings menu
 
 ## Supported Platforms
 * Linux x86_64
@@ -28,7 +30,7 @@ Generative AI/LLM shortcuts were **not** used in the creation of this project an
 Save data from emulators and DS hardware is compatible with the PC port, and PC port save data is also compatible with emulators and real hardware. On first launch of v0.2.0 or newer, save data from <= v0.1.13 will be upgraded to the new format.
 
 ## Setup Guide
-To run the [pre-built binaries found in the releases tab](https://github.com/cybervisi0n/pokeplatinum/releases), **you MUST dump and provide your own US ROM of Pokémon Platinum (CPUE01).** On first launch, you will be prompted to select your .nds ROM file as seen in the images below:
+To run the [pre-built binaries found in the releases tab](https://github.com/cybervisi0n/pokeplatinum/releases), **you MUST dump and provide your own ROM of Pokémon Platinum.** On first launch, you will be prompted to select your .nds ROM file as seen in the images below:
 
 ![ROM extraction dialog](images/RomExtraction.png)
 
@@ -42,8 +44,8 @@ To run the [pre-built binaries found in the releases tab](https://github.com/cyb
 * * Clicking the right stick simulates a touch
 * Clicking the left stick toggles the menu
 
-### Notes for PS5 Users
-Currently, ROM extraction is not supported on the PS5. Play the PC version once to extract your ROM, then upload the extracted files to the PPSA92008 folder on the PS5.
+### Notes for Console Ports
+Console ports do not currently support extracting NDS ROMs. Play the PC version once to extract your ROM through the GUI, then upload the folders to your console next to the nro/eboot/executable (application, arc, etc.). The Touch Screen uses a virtual touch cursor that can be controlled with the right analog stick, simulate a touch by clicking the right stick.
 
 ### Playing in other languages
 This project only supports the executable code of the US version (CPUE01). However, it is possible to import ROMs from other regions to get the majority of the text in the desired language. The relevant language files will be moved to the correct locations automatically during ROM extraction.
@@ -51,7 +53,7 @@ This project only supports the executable code of the US version (CPUE01). Howev
 ## Forking Guidelines
 You are welcome to create forks of this project, but do not publish any releases containing the compiled assets alongside PC port binaries.
 
-If you publish releases, you are responsible for also complying with the MIT license on libntr by including the copyright and disclaimer.
+If you publish releases, you are responsible for also complying with the license on libntr by including the copyright and disclaimer.
 
 cybervisi0n is not affiliated with any forks of this project.
 
