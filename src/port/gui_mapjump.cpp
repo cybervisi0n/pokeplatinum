@@ -14,15 +14,18 @@ static constexpr ImVec2 WarpBtnSize = {150, 20};
 static int sMapId = 0;
 
 static void WarpButton(const char * label, int mapId, int x, int z) {
+    #ifndef SDK_BUILD_ORBIS
     if(ImGui::Button(label, WarpBtnSize)) {
         sMapId = mapId;
         GUI_MapJump_JumpToMap(mapId, x, z);
     }
+    #endif
 }
 
 void MapJumpInit() {}
 
 void MapJumpMain(bool * openState) {
+    #ifndef SDK_BUILD_ORBIS
     ImGui::Begin("Jump to Map", openState);
     WarpButton("Jubilife City", 3, 180, 777);
     WarpButton("Oreburgh City", 45, 303, 757);
@@ -46,5 +49,6 @@ void MapJumpMain(bool * openState) {
         GUI_MapJump_JumpToMap(sMapId, 0, 0);
     }
     ImGui::End();
+    #endif
 }
 }

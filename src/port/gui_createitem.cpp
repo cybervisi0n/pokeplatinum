@@ -34,6 +34,7 @@ void CreateItemInit() {
 }
 
 void CreateItemMain(bool * openState) {
+    #ifndef SDK_BUILD_ORBIS
     ImGui::Begin("Gen Items", openState);
 
     ImGui::Combo("Item", &sItemNum, [](void * vec, int idx){
@@ -52,5 +53,6 @@ void CreateItemMain(bool * openState) {
     }
 
     ImGui::End();
+    #endif
 }
 }

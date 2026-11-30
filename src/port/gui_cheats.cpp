@@ -10,12 +10,15 @@
 namespace SIM::GUI {
 
 static void ConfigCheckBox(const char * label, bool * configVar, bool& configChanged) {
+    #ifndef SDK_BUILD_ORBIS
     if(ImGui::Checkbox(label, configVar)) {
         configChanged = true;
     }
+    #endif
 }
 
 void CheatsMain(bool * openState) {
+    #ifndef SDK_BUILD_ORBIS
     ImGui::Begin("Cheats", openState);
     SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
     bool configChanged = false;
@@ -32,5 +35,6 @@ void CheatsMain(bool * openState) {
 
 
     ImGui::End();
+    #endif
 }
 }

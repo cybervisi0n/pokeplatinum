@@ -35,6 +35,7 @@ void CreateMonInit() {
 }
 
 void CreateMonMain(bool * openState) {
+    #ifndef SDK_BUILD_ORBIS
     ImGui::Begin("Gen Pokemon", openState);
 
     ImGui::Combo("Species", &sSpeciesNum, [](void * vec, int idx){
@@ -61,5 +62,6 @@ void CreateMonMain(bool * openState) {
     }
 
     ImGui::End();
+    #endif
 }
 }
