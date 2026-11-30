@@ -183,11 +183,13 @@ link_args = [
 ]
 elif (build_target == 'orbis')
 link_args = [
+    '-fuse-ld=lld',
     '-pie',
+    '-nostdlib',
+    '-isysroot',
+    meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain',
     '-Wl,--script',
     meson.global_source_root() + '/orbis/link.x',
-    '-nostartfiles',
-    '-nostdlib',
     '-L' + meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib',
     '-lkernel',
     '-lSceAudioOut',
@@ -197,6 +199,7 @@ link_args = [
     '-lSceVideoOut',
     meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/libc.a',
     meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/libc++.a',
+    meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/crtlib.o',
     meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/crt1.o'
 ]
 elif (build_target == 'prospero')
