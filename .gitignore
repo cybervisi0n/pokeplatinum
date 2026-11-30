@@ -4,7 +4,11 @@
 /build_win64/
 /build_nx/
 /build_ounce/
+/build_orbis/
 /build_prospero/
+
+# Orbis dependencies
+/orbis-deps/
 
 # Prospero dependencies
 /prospero-deps/

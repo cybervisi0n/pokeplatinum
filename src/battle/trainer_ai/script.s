@@ -10,7 +10,7 @@
 #include "generated/pokemon_types.h"
 #include "macros/aicmd.inc"
 
-#ifdef SDK_BUILD_PROSPERO
+#if defined(SDK_BUILD_PROSPERO) || defined(SDK_BUILD_ORBIS)
     .section .rodata
 #else
     .text
