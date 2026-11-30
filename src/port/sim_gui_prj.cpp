@@ -14,8 +14,7 @@ static bool sCheatsOpen = false;
 static bool sMapJumpOpen = false;
 
 void PrjMain() {
-    //ImGui::Begin("pokeplatinum");
-
+    #ifndef SDK_BUILD_ORBIS
     ImGui::Text("Git rev: %s", SIM_GetProjectGitHash());
 
     AppButton("Cheats", &sCheatsOpen, nullptr, CheatsMain);
@@ -26,7 +25,6 @@ void PrjMain() {
     if(DEBUG_GetFieldSystem() != nullptr) {
         AppButton("Jump to Map", &sMapJumpOpen, MapJumpInit, MapJumpMain);
     }
-
-    //ImGui::End();
+    #endif
 }
 }

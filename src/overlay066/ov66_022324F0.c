@@ -194,7 +194,7 @@ UnkEnum_ov66_0223287C ov66_022325D8(void)
         return UnkEnum_ov66_0223287C_00;
     }
 
-    #if !defined(SDK_BUILD_NX) && !defined(SDK_BUILD_PROSPERO) && !defined(SDK_BUILD_OUNCE)
+    #if !defined(SDK_BUILD_NX) && !defined(SDK_BUILD_ORBIS) && !defined(SDK_BUILD_PROSPERO) && !defined(SDK_BUILD_OUNCE)
     lobbyState = PPW_LobbyProcess();
     #endif
 

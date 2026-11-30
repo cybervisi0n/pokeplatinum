@@ -192,11 +192,11 @@ link_args = [
     '-lkernel',
     '-lSceAudioOut',
     '-lScePad',
+    '-lScePigletv2VSH',
     '-lSceUserService',
     '-lSceVideoOut',
-    meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/libc++.a',
-    meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/libc++abi.a',
     meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/libc.a',
+    meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/libc++.a',
     meson.global_source_root() + '/orbis-deps/OpenOrbis/PS4Toolchain/lib/crt1.o'
 ]
 elif (build_target == 'prospero')
