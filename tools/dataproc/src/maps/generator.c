@@ -85,15 +85,18 @@ static const ScriptRange sGlobalScriptRanges[] = {
 #undef SCRIPT_RANGE
 };
 
+static int MakeDirectory(const char * path)
+{
+#ifdef _WIN32
+    return mkdir(path);
+#else
+    return mkdir(path, S_IRWXU | S_IRWXG | S_IRWXO);
+#endif
+}
+
 static void EnsureDir(const char *path)
 {
-    if (
-        #ifdef _WIN32
-        mkdir(path)
-        #else
-        mkdir(path, S_IRWXU | S_IRWXG | S_IRWXO)
-        #endif
-         && errno != EEXIST) {
+    if (MakeDirectory(path) && errno != EEXIST) {
         Driver_Fail("failed to ensure directory '%s': %s", path, strerror(errno));
     }
 }
@@ -445,13 +448,13 @@ static Buffer ScanGlobalScriptLabels(FILE *build)
 }
 
 #ifdef _WIN32
-static char * FixupPath(const char * path) {
-    if(path) {
-        int newPathLen = strlen(path);
-        char * newPath = malloc(sizeof(char) * newPathLen + 1);
+static char* FixupPath(const char *path) {
+    if (path) {
+        int   newPathLen = strlen(path);
+        char* newPath    = malloc(sizeof(char) * newPathLen + 1);
         strcpy(newPath, path);
 
-        if(newPath[0] != '/' && isupper(newPath[0])) {
+        if (newPath[0] != '/' && isupper(newPath[0])) {
             char driveLetter = newPath[0];
             newPath[0] = '/';
             newPath[1] = tolower(driveLetter);
@@ -468,11 +471,11 @@ int main(int argc, char **argv)
 {
     Driver_Init(&driver, argc, argv);
 
-    #ifdef _WIN32
+#ifdef _WIN32
     // Fixup the paths of python scripts on windows
     zukanScriptPath = FixupPath(zukanScriptPath);
     labelScannerPath = FixupPath(labelScannerPath);
-    #endif
+#endif
 
     // NOTE: we need to record the build directory, because the paths given to
     // us by meson's generated build.ninja may be relative to the outer ninja's
