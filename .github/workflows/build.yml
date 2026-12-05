@@ -140,6 +140,9 @@ jobs:
       - name: Build (Orbis)
         run: ./drun.sh make orbis
 
+      - name: Package release artifact (Orbis)
+        run: ./tools/scripts/package_artifacts_orbis.sh
+
       - name: Upload release artifact (Orbis)
         uses: actions/upload-artifact@v6
         with:
