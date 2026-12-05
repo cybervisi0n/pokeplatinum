@@ -140,6 +140,12 @@ jobs:
       - name: Build (Orbis)
         run: ./drun.sh make orbis
 
+      - name: Upload release artifact (Orbis)
+        uses: actions/upload-artifact@v6
+        with:
+          name: release_orbis
+          path: build_orbis/release_orbis
+
   build_prospero:
     permissions:
       contents: write
