@@ -777,16 +777,20 @@ pokeplatinum_nds = custom_target('pokeplatinum.us',
     build_by_default: true
 )
 elif(build_target == 'orbis')
-# Orbis eboot
-create_fself_exe = find_program('orbis-deps/OpenOrbis/PS4Toolchain/bin/linux/create-fself', native: true)
+# Orbis authoring
+orbis_title_id = 'PKMN02008'
+orbis_label = 'POKEMONPL'
 
-eboot_orbis = custom_target(
+create_fself_exe = find_program('orbis-deps/OpenOrbis/PS4Toolchain/bin/linux/create-fself', native: true)
+build_gp4_sh = find_program('tools/scripts/build_ps4_gp4.sh', native: true)
+build_pkg_sh = find_program('tools/scripts/build_ps4_pkg.sh', native: true)
+
+eboot_bin = custom_target(
     'eboot.bin',
     output: 'eboot.bin',
     depends: [
         main
     ],
-    build_by_default: true,
     command: [
         create_fself_exe,
         '-in',
@@ -797,6 +801,36 @@ eboot_orbis = custom_target(
         'eboot.bin',
         '--paid',
         '0x3100000000000002'
+    ]
+)
+
+pkmn_gp4 = custom_target(
+    'PKMN02008.gp4',
+    output: 'PKMN02008.gp4',
+    depends: [
+        eboot_bin
+    ],
+    command: [
+        build_gp4_sh,
+        meson.global_source_root(),
+        eboot_bin,
+        meson.global_source_root() + '/orbis/sce_sys',
+        orbis_title_id,
+        orbis_label,
+    ]
+)
+
+pkmn_pkg = custom_target(
+    'PKMN02008.pkg',
+    output: 'PKMN02008.pkg',
+    depends: [
+        pkmn_gp4
+    ],
+    build_by_default: true,
+    command: [
+        build_pkg_sh,
+        meson.global_build_root(),
+        orbis_title_id,
     ]
 )
 
