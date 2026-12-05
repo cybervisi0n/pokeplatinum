@@ -17,7 +17,7 @@ if [ "${!FIRSTARG}" = "--interactive" ]; then
     INTERACTIVE=1
 fi
 
-IMAGENAME=cybervisi0n/pokeplatinum-build:v5
+IMAGENAME=cybervisi0n/pokeplatinum-build:v6
 
 # Build command variable
 COMMAND=""
