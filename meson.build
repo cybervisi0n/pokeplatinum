@@ -777,7 +777,28 @@ pokeplatinum_nds = custom_target('pokeplatinum.us',
     build_by_default: true
 )
 elif(build_target == 'orbis')
-# TODO: orbis post build steps
+# Orbis eboot
+create_fself_exe = find_program('orbis-deps/OpenOrbis/PS4Toolchain/bin/linux/create-fself', native: true)
+
+eboot_orbis = custom_target(
+    'eboot.bin',
+    output: 'eboot.bin',
+    depends: [
+        main
+    ],
+    build_by_default: true,
+    command: [
+        create_fself_exe,
+        '-in',
+        main,
+        '-out',
+        'eboot.elf',
+        '--eboot',
+        'eboot.bin',
+        '--paid',
+        '0x3100000000000002'
+    ]
+)
 
 elif(build_target == 'prospero')
 # Create eboot and PPSA app folder
