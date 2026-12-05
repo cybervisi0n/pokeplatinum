@@ -54,12 +54,12 @@ SECTIONS
 	}
 
 	# Align .got to 0x4000 if .data.rel.ro doesn't exist
-	.got : ALIGN(0x4000) {
+	.got : ALIGN(SIZEOF(.data.rel.ro) > 0 ? 8 : 0x4000) {
 		*(.got)
 	}
 
 	# Align .got.plt to 0x4000 if .got doesn't exist
-	.got.plt : ALIGN(0x4000) {
+	.got.plt : ALIGN((SIZEOF(.got) > 0 || SIZEOF(.data.rel.ro) > 0) ? 8 : 0x4000) {
 		*(.got.plt)
 	}
 
@@ -77,5 +77,10 @@ SECTIONS
 
 	.bss : {
 		*(.bss .bss.*)
+	}
+
+	# Force .got.plt to appear, because SPRX requires a valid .got.plt.
+	/DISCARD/ : {
+		QUAD(_GLOBAL_OFFSET_TABLE_)
 	}
 }
