@@ -153,6 +153,12 @@ clean: $(BUILD)/build.ninja
 
 distclean:
 	rm -rf $(BUILD)
+	rm -rf $(BUILD_LINUX)
+	rm -rf $(BUILD_WIN64)
+	rm -rf $(BUILD_NX)
+	rm -rf $(BUILD_OUNCE)
+	rm -rf $(BUILD_ORBIS)
+	rm -rf $(BUILD_PROSPERO)
 
 purge: distclean
 	rm -rf $(SKREW_DIR)
