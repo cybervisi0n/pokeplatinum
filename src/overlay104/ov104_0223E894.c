@@ -70,11 +70,7 @@ typedef struct UnkStruct_ov104_0223F174_t {
     BufferManager *bufferManager;
     UnkStruct_ov104_0223F1B4 unk_20[192];
     UnkStruct_ov104_0223F1B4 unk_1820[192];
-    #ifdef SDK_BUILD_ARM
-    u32 unk_3020;
-    #else
-    u64 unk_3020;
-    #endif
+    uPtr unk_3020;
 } UnkStruct_ov104_0223F174;
 
 static void ov104_0223EA14(SysTask *param0, void *param1);
@@ -517,11 +513,7 @@ void ov104_0223F094(UnkStruct_ov104_0223F094 *param0, enum HeapID heapID)
     param0->unk_04 = ov104_0223F05C(param0);
 }
 
-#ifdef SDK_BUILD_ARM
-void ov104_0223F0B0(UnkStruct_ov104_0223F094 *param0, u8 param1, u8 param2, u16 param3, fx32 param4, s16 param5, u32 param6, u32 param7, u32 param8)
-#else
-void ov104_0223F0B0(UnkStruct_ov104_0223F094 *param0, u8 param1, u8 param2, u16 param3, fx32 param4, s16 param5, u64 param6, u32 param7, u32 param8)
-#endif
+void ov104_0223F0B0(UnkStruct_ov104_0223F094 *param0, u8 param1, u8 param2, u16 param3, fx32 param4, s16 param5, uPtr param6, u32 param7, u32 param8)
 {
     ScreenScrollManager_ScrollX(param0->screenScrollMgr, param1, param2, param3, param4, param5, param6, param7, param8);
 }
@@ -600,11 +592,7 @@ static void ov104_0223F1AC(void *param0)
     ov104_0223F174(v0);
 }
 
-#ifdef SDK_BUILD_ARM
-UnkStruct_ov104_0223F174 *ov104_0223F1B4(u32 param0, UnkStruct_ov104_0223F1B4 *param1, enum HeapID heapID)
-#else
-UnkStruct_ov104_0223F174 *ov104_0223F1B4(u64 param0, UnkStruct_ov104_0223F1B4 *param1, enum HeapID heapID)
-#endif
+UnkStruct_ov104_0223F174 *ov104_0223F1B4(uPtr param0, UnkStruct_ov104_0223F1B4 *param1, enum HeapID heapID)
 {
     UnkStruct_ov104_0223F174 *v0;
     int v1;

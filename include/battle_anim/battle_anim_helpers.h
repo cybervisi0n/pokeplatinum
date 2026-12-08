@@ -218,11 +218,7 @@ void BgScrollContext_Free(BgScrollContext *ctx);
 void *BgScrollContext_GetWriteBuffer(const BgScrollContext *ctx);
 void BgScrollContext_Stop(BgScrollContext *ctx);
 u32 BattleAnimUtil_MakeBgOffsetValue(u16 x, u16 y);
-#ifdef SDK_BUILD_ARM
-u32 BattleAnimUtil_GetHOffsetRegisterForBg(int bgID);
-#else
-u64 BattleAnimUtil_GetHOffsetRegisterForBg(int bgID);
-#endif
+uPtr BattleAnimUtil_GetHOffsetRegisterForBg(int bgID);
 void BattleAnimUtil_GetXYMean(s16 x1, s16 y1, s16 x2, s16 y2, s16 *mx, s16 *my);
 void BattleAnimUtil_DistanceBetween(s16 x1, s16 y1, s16 x2, s16 y2, fx32 *distance);
 void BattleAnimUtil_CalcAngleFromPoints(s16 x1, s16 y1, s16 x2, s16 y2, u16 *angle);

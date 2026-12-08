@@ -80,11 +80,7 @@ static void SwapSwitchedSlots(PartyMenuApplication *application);
 
 union PartyMenuActionFunc {
     PartyMenuAction func;
-    #ifdef SDK_BUILD_ARM
-    u32 raw;
-    #else
-    u64 raw;
-    #endif
+    uPtr raw;
 };
 
 enum {
@@ -161,11 +157,7 @@ static const union PartyMenuActionFunc sPartyMenuActions[ACTION_MAX] = {
 };
 // clang-format on
 
-#ifdef SDK_BUILD_ARM
-u32 PartyMenu_GetAction(u8 action)
-#else
-u64 PartyMenu_GetAction(u8 action)
-#endif
+uPtr PartyMenu_GetAction(u8 action)
 {
     return sPartyMenuActions[action].raw;
 }

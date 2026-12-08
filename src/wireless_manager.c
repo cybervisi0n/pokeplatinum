@@ -1231,11 +1231,7 @@ static s16 WirelessManager_GetRandomChannel(u16 bitmap)
  */
 BOOL WirelessManager_Initialize(void *heap, BOOL isNotListening)
 {
-    #ifdef SDK_BUILD_ARM
-    u32 heapAddress = (u32)heap;
-    #else
-    u64 heapAddress = (u64)heap;
-    #endif
+    uPtr heapAddress = (uPtr)heap;
 
     if (heapAddress % 32) {
         heapAddress += 32 - (heapAddress % 32);
