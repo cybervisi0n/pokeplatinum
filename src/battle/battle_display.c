@@ -49,6 +49,7 @@
 #include "battle_sub_menus/battle_bag.h"
 #include "battle_sub_menus/battle_bag_utils.h"
 #include "battle_sub_menus/battle_party.h"
+#include "port/sim_config_prj.h"
 
 #include "assert.h"
 #include "bg_window.h"
@@ -78,10 +79,6 @@
 #include "unk_0201567C.h"
 
 #include "res/text/bank/battle_strings.h"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 typedef struct TrainerEncounterData {
     BattleSystem *battleSys;

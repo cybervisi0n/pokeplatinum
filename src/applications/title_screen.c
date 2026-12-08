@@ -7,6 +7,8 @@
 #include "constants/heap.h"
 #include "constants/species.h"
 
+#include "port/sim_config_prj.h"
+
 #include "bg_window.h"
 #include "brightness_controller.h"
 #include "camera.h"
@@ -33,10 +35,6 @@
 
 #include "res/graphics/title_screen/titledemo.naix"
 #include "res/text/bank/title_screen.h"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 FS_EXTERN_OVERLAY(game_opening);
 FS_EXTERN_OVERLAY(main_menu);

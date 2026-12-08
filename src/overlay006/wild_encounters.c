@@ -25,6 +25,7 @@
 #include "overlay006/special_dates.h"
 #include "overlay006/swarm.h"
 #include "overlay006/wild_encounters.h"
+#include "port/sim_config_prj.h"
 
 #include "encounter.h"
 #include "field_battle_data_transfer.h"
@@ -55,10 +56,6 @@
 #include "unk_02054884.h"
 #include "unk_020559DC.h"
 #include "vars_flags.h"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 typedef struct RadarEncounterData {
     int shakeType;

@@ -3,16 +3,14 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "port/sim_config_prj.h"
+
 #include "easy3d.h"
 #include "graphics.h"
 #include "heap.h"
 #include "narc.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 static void Easy3DModel_BindTexture(SysTask *task, void *param);
 static void Easy3DModel_LoadInternal(Easy3DModel *model);

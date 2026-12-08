@@ -3,6 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "port/sim_config_prj.h"
+
 #include "easy3d.h"
 #include "fx_util.h"
 #include "graphics.h"
@@ -11,9 +13,6 @@
 #include "sys_task.h"
 #include "sys_task_manager.h"
 
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 enum Simple3DAnimationFlags {
     ANIM_OWNS_SET = 1 << 0,

@@ -31,6 +31,8 @@
 #include "battle/common.h"
 #include "battle/message_defs.h"
 
+#include "port/sim_config_prj.h"
+
 #include "bag.h"
 #include "communication_system.h"
 #include "flags.h"
@@ -44,10 +46,6 @@
 #include "trainer_info.h"
 
 #include "res/battle/scripts/sub_seq.naix"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 enum BattleControllerState {
     STATE_PROCESSING = 0,

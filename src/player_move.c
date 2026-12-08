@@ -17,6 +17,7 @@
 #include "overlay005/land_data_manager_decl.h"
 #include "overlay005/ov5_021DFB54.h"
 #include "overlay009/ov9_02249960.h"
+#include "port/sim_config_prj.h"
 
 #include "dynamic_map_features.h"
 #include "game_records.h"
@@ -30,9 +31,6 @@
 #include "terrain_collision_manager.h"
 #include "unk_020655F4.h"
 
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 typedef BOOL (*TileBehaviorFunc)(u8);
 

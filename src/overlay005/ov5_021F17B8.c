@@ -10,6 +10,7 @@
 #include "overlay005/field_effect_manager.h"
 #include "overlay005/ov5_021EB1A0.h"
 #include "overlay005/ov5_021ECE40.h"
+#include "port/sim_config_prj.h"
 
 #include "berry_patch_graphics.h"
 #include "billboard.h"
@@ -18,10 +19,6 @@
 #include "overworld_anim_manager.h"
 
 #include "res/graphics/field_effects/field_effects.naix"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 typedef struct {
     FieldEffectManager *unk_00;

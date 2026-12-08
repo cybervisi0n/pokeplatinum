@@ -1,3 +1,4 @@
+#ifdef SDK_PORT
 #include <nitro.h>
 #include <simulator/config/ini.h>
 
@@ -123,3 +124,5 @@ SIM_Config_prj_type * SIM_Config_prj_GetConfig()
 {
   return &s_SIM_config_prj;
 }
+
+#endif //SDK_PORT

@@ -3,14 +3,13 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "port/sim_config_prj.h"
+
 #include "comm_manager.h"
 #include "error_message_reset.h"
 
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
 #ifdef SDK_BUILD_LINUX
 #include <signal.h>
-#endif
 #endif
 
 void ErrorHandling_AssertFail(void);

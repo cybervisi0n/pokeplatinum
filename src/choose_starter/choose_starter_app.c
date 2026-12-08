@@ -11,6 +11,8 @@
 
 #include "struct_defs/choose_starter_data.h"
 
+#include "port/sim_config_prj.h"
+
 #include "bg_window.h"
 #include "camera.h"
 #include "char_transfer.h"
@@ -45,10 +47,6 @@
 #include "touch_pad.h"
 #include "unk_0202419C.h"
 #include "vram_transfer.h"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 #define NUM_STARTER_OPTIONS 3
 #define STARTER_OPTION_0    SPECIES_TURTWIG

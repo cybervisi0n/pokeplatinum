@@ -6,6 +6,8 @@
 #include "constants/heap.h"
 #include "constants/versions.h"
 
+#include "port/sim_config_prj.h"
+
 #include "assert.h"
 #include "brightness_controller.h"
 #include "chatot_cry.h"
@@ -34,7 +36,6 @@
 #include "unk_0209A74C.h"
 
 #ifdef SDK_PORT
-#include "port/sim_config_prj.h"
 #include "char_transfer.h"
 #include "pltt_transfer.h"
 #ifdef SDK_BUILD_LINUX

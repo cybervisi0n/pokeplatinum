@@ -1,6 +1,7 @@
 #ifndef SIM_CONFIG_PRJ_H
 #define SIM_CONFIG_PRJ_H
 
+#ifdef SDK_PORT
 #include <nitro/types.h>
 
 #ifdef __cplusplus
@@ -29,4 +30,5 @@ SIM_Config_prj_type * SIM_Config_prj_GetConfig();
 }
 #endif
 
-#endif
+#endif // SDK_PORT
+#endif // SIM_CONFIG_PRJ_H

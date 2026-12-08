@@ -3,15 +3,13 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "port/sim_config_prj.h"
+
 #include "billboard_vram_transfer.h"
 #include "heap.h"
 #include "narc.h"
 #include "particle_system.h"
 #include "vram_transfer.h"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 typedef struct {
     char name[16];

@@ -3,12 +3,10 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "port/sim_config_prj.h"
+
 #include "heap.h"
 #include "system.h"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 typedef void (*SpriteDrawFunc)(const SpriteList *, Sprite *);
 typedef void (*SpriteAnimUpdateFunc)(Sprite *);
