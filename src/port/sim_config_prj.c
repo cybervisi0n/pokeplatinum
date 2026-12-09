@@ -140,4 +140,9 @@ BOOL SIM_Config_prj_WalkThroughWallsEnabled()
     return s_SIM_config_prj.walkThroughWalls;
 }
 
+BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled()
+{
+    return s_SIM_config_prj.runFromTrainerBattles;
+}
+
 #endif //SDK_PORT

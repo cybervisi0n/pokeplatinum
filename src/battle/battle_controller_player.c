@@ -610,21 +610,17 @@ static void BattleControllerPlayer_CommandSelectionInput(BattleSystem *battleSys
                     BattleSystem_SetStopRecording(battleSys, 1);
                     BattleSystem_IsRecordingStopped(battleSys, BattleSystem_GetBattleContext(battleSys));
                 } else {
-                    #ifdef SDK_PORT
-                    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-                    if(myConfig->runFromTrainerBattles) {
+                    SIM_Config_prj_type * myConfig = GetConfig();
+                    if (SIM_Config_prj_RunFromTrainerBattlesEnabled()) {
                         battleCtx->curCommandState[i] = COMMAND_SELECTION_RUN_SELECT;
-                    } else {
-                    #endif
+                        break;
+                    }
                     msg.tags = 0;
                     msg.id = 793;
                     BattleController_EmitSetAlertMessage(battleSys, i, msg);
 
                     battleCtx->curCommandState[i] = COMMAND_SELECTION_ALERT_MESSAGE_WAIT;
                     battleCtx->nextCommandState[i] = COMMAND_SELECTION_INIT;
-                    #ifdef SDK_PORT
-                    }
-                    #endif
                 }
             } else if (Battler_IsTrappedMsg(battleSys, battleCtx, i, &msg)) {
                 if (BattleSystem_GetBattleStatusMask(battleSys) & BATTLE_STATUS_RECORDING) {

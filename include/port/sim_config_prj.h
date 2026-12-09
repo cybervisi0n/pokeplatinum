@@ -28,6 +28,7 @@ SIM_Config_prj_type * SIM_Config_prj_GetConfig();
 BOOL SIM_Config_prj_60FPSEnabled();
 BOOL SIM_Config_prj_60FPSFixEnabled();
 BOOL SIM_Config_prj_WalkThroughWallsEnabled();
+BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled();
 
 #ifdef __cplusplus
 }
@@ -38,6 +39,7 @@ BOOL SIM_Config_prj_WalkThroughWallsEnabled();
 #define SIM_Config_prj_60FPSEnabled(...) (FALSE)
 #define SIM_Config_prj_60FPSFixEnabled(...) (FALSE)
 #define SIM_Config_prj_WalkThroughWallsEnabled(...) (FALSE)
+#define SIM_Config_prj_RunFromTrainerBattlesEnabled(...) (FALSE)
 
 #endif // SDK_PORT
 #endif // SIM_CONFIG_PRJ_H
