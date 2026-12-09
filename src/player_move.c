@@ -1869,13 +1869,10 @@ static void PlayerAvatar_SetMovement(PlayerAvatar *playerAvatar, MapObject *mapO
  */
 u32 PlayerAvatar_CheckCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int direction)
 {
-    #ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-
-    if(myConfig->walkThroughWalls) {
-        return 0;
+    if(SIM_Config_prj_WalkThroughWallsEnabled()) {
+        return PLAYER_COLLISION_NONE;
     }
-    #endif
+
     u32 collisionFlag = PLAYER_COLLISION_NONE;
     u32 objCollision = PlayerAvatar_CheckMapObjCollision(playerAvatar, mapObj, direction);
 

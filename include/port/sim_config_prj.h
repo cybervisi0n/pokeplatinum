@@ -27,6 +27,7 @@ void SIM_Config_prj_init();
 SIM_Config_prj_type * SIM_Config_prj_GetConfig();
 BOOL SIM_Config_prj_60FPSEnabled();
 BOOL SIM_Config_prj_60FPSFixEnabled();
+BOOL SIM_Config_prj_WalkThroughWallsEnabled();
 
 #ifdef __cplusplus
 }
@@ -36,6 +37,7 @@ BOOL SIM_Config_prj_60FPSFixEnabled();
 
 #define SIM_Config_prj_60FPSEnabled(...) (FALSE)
 #define SIM_Config_prj_60FPSFixEnabled(...) (FALSE)
+#define SIM_Config_prj_WalkThroughWallsEnabled(...) (FALSE)
 
 #endif // SDK_PORT
 #endif // SIM_CONFIG_PRJ_H

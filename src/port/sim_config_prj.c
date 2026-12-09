@@ -135,4 +135,9 @@ BOOL SIM_Config_prj_60FPSFixEnabled()
     return s_SIM_config_prj.enable60fps && s_SIM_config_prj.enable60fpsSpeedFix;
 }
 
+BOOL SIM_Config_prj_WalkThroughWallsEnabled()
+{
+    return s_SIM_config_prj.walkThroughWalls;
+}
+
 #endif //SDK_PORT
