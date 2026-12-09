@@ -134,10 +134,6 @@ void NitroMain(void)
 
     gIgnoreCartridgeForWake = FALSE;
 
-#ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-#endif
-
     while (TRUE) {
         CheckHeapCanary();
         HandleConsoleFold();
@@ -153,11 +149,7 @@ void NitroMain(void)
             SysTaskManager_ExecuteTasks(gSystem.mainTaskMgr);
             SysTaskManager_ExecuteTasks(gSystem.printTaskMgr);
 
-            if (!gSystem.frameCounter
-#ifdef SDK_PORT
-             && myConfig && !(myConfig->enable60fps)
-#endif
-            ) {
+            if (!gSystem.frameCounter && SIM_Config_prj_60FPSEnabled()) {
                 OS_WaitIrq(TRUE, OS_IE_V_BLANK);
                 gSystem.vblankCounter++;
             }

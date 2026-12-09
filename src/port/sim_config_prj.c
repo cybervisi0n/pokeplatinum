@@ -125,6 +125,11 @@ SIM_Config_prj_type * SIM_Config_prj_GetConfig()
   return &s_SIM_config_prj;
 }
 
+BOOL SIM_Config_prj_60FPSEnabled()
+{
+    return s_SIM_config_prj.enable60fps;
+}
+
 BOOL SIM_Config_prj_60FPSFixEnabled()
 {
     return s_SIM_config_prj.enable60fps && s_SIM_config_prj.enable60fpsSpeedFix;
