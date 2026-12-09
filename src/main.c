@@ -149,7 +149,7 @@ void NitroMain(void)
             SysTaskManager_ExecuteTasks(gSystem.mainTaskMgr);
             SysTaskManager_ExecuteTasks(gSystem.printTaskMgr);
 
-            if (!gSystem.frameCounter && SIM_Config_prj_60FPSEnabled()) {
+            if (!gSystem.frameCounter && !SIM_Config_prj_60FPSEnabled()) {
                 OS_WaitIrq(TRUE, OS_IE_V_BLANK);
                 gSystem.vblankCounter++;
             }
