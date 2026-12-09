@@ -610,7 +610,6 @@ static void BattleControllerPlayer_CommandSelectionInput(BattleSystem *battleSys
                     BattleSystem_SetStopRecording(battleSys, 1);
                     BattleSystem_IsRecordingStopped(battleSys, BattleSystem_GetBattleContext(battleSys));
                 } else {
-                    SIM_Config_prj_type * myConfig = GetConfig();
                     if (SIM_Config_prj_RunFromTrainerBattlesEnabled()) {
                         battleCtx->curCommandState[i] = COMMAND_SELECTION_RUN_SELECT;
                         break;
