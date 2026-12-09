@@ -1,6 +1,7 @@
 #ifndef SIM_CONFIG_PRJ_H
 #define SIM_CONFIG_PRJ_H
 
+#ifdef SDK_PORT
 #include <nitro/types.h>
 
 #ifdef __cplusplus
@@ -24,9 +25,23 @@ BOOL SIM_Config_prj_LoadConfigFile(SIM_Config_prj_type * aConfig);
 void SIM_Config_prj_SaveConfigFile(SIM_Config_prj_type * aConfig);
 void SIM_Config_prj_init();
 SIM_Config_prj_type * SIM_Config_prj_GetConfig();
+BOOL SIM_Config_prj_60FPSEnabled();
+BOOL SIM_Config_prj_60FPSFixEnabled();
+BOOL SIM_Config_prj_WalkThroughWallsEnabled();
+BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled();
+BOOL SIM_Config_prj_RandomEncountersDisabled();
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif
+#else  // SDK_PORT
+
+#define SIM_Config_prj_60FPSEnabled(...) (FALSE)
+#define SIM_Config_prj_60FPSFixEnabled(...) (FALSE)
+#define SIM_Config_prj_WalkThroughWallsEnabled(...) (FALSE)
+#define SIM_Config_prj_RunFromTrainerBattlesEnabled(...) (FALSE)
+#define SIM_Config_prj_RandomEncountersDisabled(...) (FALSE)
+
+#endif // SDK_PORT
+#endif // SIM_CONFIG_PRJ_H

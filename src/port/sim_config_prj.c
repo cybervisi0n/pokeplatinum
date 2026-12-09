@@ -1,3 +1,4 @@
+#ifdef SDK_PORT
 #include <nitro.h>
 #include <simulator/config/ini.h>
 
@@ -123,3 +124,30 @@ SIM_Config_prj_type * SIM_Config_prj_GetConfig()
 {
   return &s_SIM_config_prj;
 }
+
+BOOL SIM_Config_prj_60FPSEnabled()
+{
+    return s_SIM_config_prj.enable60fps;
+}
+
+BOOL SIM_Config_prj_60FPSFixEnabled()
+{
+    return s_SIM_config_prj.enable60fps && s_SIM_config_prj.enable60fpsSpeedFix;
+}
+
+BOOL SIM_Config_prj_WalkThroughWallsEnabled()
+{
+    return s_SIM_config_prj.walkThroughWalls;
+}
+
+BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled()
+{
+    return s_SIM_config_prj.runFromTrainerBattles;
+}
+
+BOOL SIM_Config_prj_RandomEncountersDisabled()
+{
+    return s_SIM_config_prj.disableRandomEncounters;
+}
+
+#endif //SDK_PORT

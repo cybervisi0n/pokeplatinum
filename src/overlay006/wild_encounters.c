@@ -25,6 +25,7 @@
 #include "overlay006/special_dates.h"
 #include "overlay006/swarm.h"
 #include "overlay006/wild_encounters.h"
+#include "port/sim_config_prj.h"
 
 #include "encounter.h"
 #include "field_battle_data_transfer.h"
@@ -55,10 +56,6 @@
 #include "unk_02054884.h"
 #include "unk_020559DC.h"
 #include "vars_flags.h"
-
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 typedef struct RadarEncounterData {
     int shakeType;
@@ -753,12 +750,10 @@ static BOOL TryGenerateFishingEncounter(FieldSystem *fieldSystem, Pokemon *param
 
 static BOOL ShouldGetRandomEncounter(FieldSystem *fieldSystem, const u32 encounterRate, const u8 tileBehavior)
 {
-#ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-    if(myConfig->disableRandomEncounters) {
+    if (SIM_Config_prj_RandomEncountersDisabled()) {
         return FALSE;
     }
-#endif
+
     u32 encRate = encounterRate << 8;
 
     // lowers effective encounter rate by 95% for the first few steps after each encounter.

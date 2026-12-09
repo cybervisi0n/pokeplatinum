@@ -17,6 +17,7 @@
 #include "overlay005/land_data_manager_decl.h"
 #include "overlay005/ov5_021DFB54.h"
 #include "overlay009/ov9_02249960.h"
+#include "port/sim_config_prj.h"
 
 #include "dynamic_map_features.h"
 #include "game_records.h"
@@ -30,9 +31,6 @@
 #include "terrain_collision_manager.h"
 #include "unk_020655F4.h"
 
-#ifdef SDK_PORT
-#include "port/sim_config_prj.h"
-#endif
 
 typedef BOOL (*TileBehaviorFunc)(u8);
 
@@ -1871,13 +1869,10 @@ static void PlayerAvatar_SetMovement(PlayerAvatar *playerAvatar, MapObject *mapO
  */
 u32 PlayerAvatar_CheckCollision(PlayerAvatar *playerAvatar, MapObject *mapObj, int direction)
 {
-    #ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-
-    if(myConfig->walkThroughWalls) {
-        return 0;
+    if(SIM_Config_prj_WalkThroughWallsEnabled()) {
+        return PLAYER_COLLISION_NONE;
     }
-    #endif
+
     u32 collisionFlag = PLAYER_COLLISION_NONE;
     u32 objCollision = PlayerAvatar_CheckMapObjCollision(playerAvatar, mapObj, direction);
 

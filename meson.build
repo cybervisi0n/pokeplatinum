@@ -420,12 +420,15 @@ trainer_ai_o = custom_target(
 )
 endif
 
-if(build_target != 'arm')
 pokeplatinum_port_c = files(
+    'src/port/sim_config_prj.c'
+)
+
+if(build_target != 'arm')
+pokeplatinum_port_c += files(
     'src/port/charcode_convert.c',
     'src/port/debug_field.c',
     'src/port/savedata_upgrade.c',
-    'src/port/sim_config_prj.c',
     'src/port/sim_gui_prj.cpp',
     'src/port/gui_cheats.cpp',
     'src/port/gui_configPrj.cpp',
@@ -451,6 +454,7 @@ libmslcpp = fs.copyfile('tools/metroskrew/lib/metroskrew/sdk/ds/2.0/sp2/msl/MSL_
 main = executable('main',
     sources: [
         pokeplatinum_c,
+        pokeplatinum_port_c,
         c_consts_generators,
         naix_headers,
         h_headers,

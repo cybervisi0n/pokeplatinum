@@ -6,6 +6,8 @@
 #include "constants/heap.h"
 #include "constants/versions.h"
 
+#include "port/sim_config_prj.h"
+
 #include "assert.h"
 #include "brightness_controller.h"
 #include "chatot_cry.h"
@@ -34,7 +36,6 @@
 #include "unk_0209A74C.h"
 
 #ifdef SDK_PORT
-#include "port/sim_config_prj.h"
 #include "char_transfer.h"
 #include "pltt_transfer.h"
 #ifdef SDK_BUILD_LINUX
@@ -133,10 +134,6 @@ void NitroMain(void)
 
     gIgnoreCartridgeForWake = FALSE;
 
-#ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-#endif
-
     while (TRUE) {
         CheckHeapCanary();
         HandleConsoleFold();
@@ -152,11 +149,7 @@ void NitroMain(void)
             SysTaskManager_ExecuteTasks(gSystem.mainTaskMgr);
             SysTaskManager_ExecuteTasks(gSystem.printTaskMgr);
 
-            if (!gSystem.frameCounter
-#ifdef SDK_PORT
-             && myConfig && !(myConfig->enable60fps)
-#endif
-            ) {
+            if (!gSystem.frameCounter && SIM_Config_prj_60FPSEnabled()) {
                 OS_WaitIrq(TRUE, OS_IE_V_BLANK);
                 gSystem.vblankCounter++;
             }
