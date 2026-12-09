@@ -1,8 +1,6 @@
 #ifndef POKEPLATINUM_MENU_H
 #define POKEPLATINUM_MENU_H
 
-#include <nitro/types.h>
-
 #include "constants/menu.h"
 
 #include "bg_window.h"

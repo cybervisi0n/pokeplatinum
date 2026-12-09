@@ -125,9 +125,6 @@
 #include "unk_020559DC.h"
 #include "vars_flags.h"
 #include "wifi_history_save_data.h"
-#ifndef SDK_BUILD_ARM
-#include "wifi_list.h"
-#endif
 
 #include "constdata/const_020EA328.h"
 #include "constdata/const_020EA358.h"

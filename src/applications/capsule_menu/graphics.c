@@ -58,10 +58,6 @@
 #define WINDOW_BGLAYER              6
 #define WINDOW_PALETTE              11
 
-#ifdef SDK_PORT
-int SealManger_CapsuleMenuField(CapsuleAppManager *appMan, int index);
-#endif
-
 typedef struct {
     XYTransformContext transforms[9];
     ManagedSprite *sprites[8];

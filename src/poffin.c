@@ -1,13 +1,7 @@
-#ifdef SDK_BUILD_ARM
 #include "poffin.h"
-#endif
 
 #include <nitro.h>
 #include <string.h>
-
-#ifndef SDK_BUILD_ARM
-#include "poffin.h"
-#endif
 
 #include "constants/flavor.h"
 

@@ -1,8 +1,6 @@
 #ifndef POKEPLATINUM_STRING_LIST_H
 #define POKEPLATINUM_STRING_LIST_H
 
-#include <nitro/types.h>
-
 #include "message.h"
 #include "string_gf.h"
 
