@@ -869,11 +869,9 @@ static BOOL Advance3DGraphicsAnimationIfNotLastFrame(ChooseStarter3DGraphics *st
     fx32 lastFrame = NNS_G3dAnmObjGetNumFrame(starter3DGraphics->animationObj);
     BOOL isLastFrame;
 
-    #ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
     fx32 animFrameDelta = FX32_ONE;
 
-    if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+    if (SIM_Config_prj_60FPSFixEnabled()) {
         animFrameDelta = FX32_ONE >> 1;
     }
 
@@ -884,15 +882,6 @@ static BOOL Advance3DGraphicsAnimationIfNotLastFrame(ChooseStarter3DGraphics *st
         starter3DGraphics->animationFrame = lastFrame;
         isLastFrame = TRUE;
     }
-    #else
-    if (starter3DGraphics->animationFrame + FX32_ONE < lastFrame) {
-        starter3DGraphics->animationFrame += FX32_ONE;
-        isLastFrame = FALSE;
-    } else {
-        starter3DGraphics->animationFrame = lastFrame;
-        isLastFrame = TRUE;
-    }
-    #endif
 
     NNS_G3dAnmObjSetFrame(starter3DGraphics->animationObj, starter3DGraphics->animationFrame);
 
@@ -901,18 +890,11 @@ static BOOL Advance3DGraphicsAnimationIfNotLastFrame(ChooseStarter3DGraphics *st
 
 static void Advance3DGraphicsAnimationOnLoop(ChooseStarter3DGraphics *starter3DGraphics)
 {
-    #ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
     fx32 animFrameDelta = FX32_ONE;
-
-    if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+    if(SIM_Config_prj_60FPSFixEnabled()) {
         animFrameDelta = FX32_ONE >> 1;
     }
-
     starter3DGraphics->animationFrame = (starter3DGraphics->animationFrame + animFrameDelta) % NNS_G3dAnmObjGetNumFrame(starter3DGraphics->animationObj);
-    #else
-    starter3DGraphics->animationFrame = (starter3DGraphics->animationFrame + FX32_ONE) % NNS_G3dAnmObjGetNumFrame(starter3DGraphics->animationObj);
-    #endif
     NNS_G3dAnmObjSetFrame(starter3DGraphics->animationObj, starter3DGraphics->animationFrame);
 }
 

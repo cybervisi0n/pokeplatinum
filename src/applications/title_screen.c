@@ -397,21 +397,11 @@ static BOOL TitleScreen_Main(ApplicationManager *appMan, int *state)
             break;
         }
 
-        #ifdef SDK_PORT
         int titleScreenMaxFrames = TITLE_SCREEN_REPLAY_OPENING_FRAMES;
-        SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-
-        if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+        if (SIM_Config_prj_60FPSFixEnabled()) {
             titleScreenMaxFrames <<= 1;
         }
-        #endif
-        if (appData->titleScreenTimer > 
-            #ifdef SDK_PORT
-            titleScreenMaxFrames
-            #else
-            TITLE_SCREEN_REPLAY_OPENING_FRAMES
-            #endif
-        ) {
+        if (appData->titleScreenTimer > titleScreenMaxFrames) {
             appData->nextApp = NEXT_APP_REPLAY_OPENING;
             gSystem.showTitleScreenIntro = TRUE;
 
@@ -701,20 +691,13 @@ static void TitleScreen_Render(TitleScreen *titleScreen, TitleScreenGraphics *gf
                 break;
             }
         case GIRATINA_ANIM_STATE_PLAY:
-            #ifdef SDK_PORT
-            SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-
-            if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+            if (SIM_Config_prj_60FPSFixEnabled()) {
                 gfx->giratinaTexAnim->frame += (FX32_ONE >> 1);
                 gfx->giratinaAnim->frame += (FX32_ONE >> 1);
             } else {
                 gfx->giratinaTexAnim->frame += FX32_ONE;
                 gfx->giratinaAnim->frame += FX32_ONE;
             }
-            #else
-            gfx->giratinaTexAnim->frame += FX32_ONE;
-            gfx->giratinaAnim->frame += FX32_ONE;
-            #endif
 
             if (gfx->giratinaTexAnim->frame == NNS_G3dAnmObjGetNumFrame(gfx->giratinaTexAnim)) {
                 gfx->giratinaTexAnim->frame = 0;
@@ -1252,14 +1235,10 @@ static BOOL TitleScreen_RenderMain(TitleScreen *titleScreen, BgConfig *bgConfig,
 {
     BOOL result = FALSE;
 
-    #ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-
     int titleScreenBlinkMax = 32;
-    if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+    if (SIM_Config_prj_60FPSFixEnabled()) {
         titleScreenBlinkMax = 64;
     }
-    #endif
 
     switch (titleScreen->state) {
     case MAIN_STATE_CONFIGURE_BGS:
@@ -1287,24 +1266,16 @@ static BOOL TitleScreen_RenderMain(TitleScreen *titleScreen, BgConfig *bgConfig,
             if (titleScreen->blinkCounter == 0) {
                 TogglePressStartLayer(TRUE);
             } else if (
-                #ifdef SDK_PORT
                 titleScreen->blinkCounter >= titleScreenBlinkMax / 2
-                #else
-                titleScreen->blinkCounter == 16
-                #endif
             ) {
                 TogglePressStartLayer(FALSE);
             }
         }
 
         titleScreen->blinkCounter++;
-        #ifdef SDK_PORT
         if(titleScreen->blinkCounter > titleScreenBlinkMax) {
             titleScreen->blinkCounter = 0;
         }
-        #else
-        titleScreen->blinkCounter &= 31;
-        #endif
 
         result = TRUE;
         break;

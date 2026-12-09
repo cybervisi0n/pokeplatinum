@@ -123,22 +123,11 @@ void TextureResourceManager_Free(FieldTextureManager *textureManager)
             continue;
         }
 
-        #ifdef SDK_PORT
         u16 frameCounter = textureSlot->frameCounter;
-
-        SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-        if (myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+        if (SIM_Config_prj_60FPSFixEnabled()) {
             frameCounter >>= 1;
         }
-        #endif
-        if (textureSlot->animationData->animationData[textureSlot->currentFrame][1] <= 
-            
-            #ifdef SDK_PORT
-            frameCounter
-            #else
-            textureSlot->frameCounter
-            #endif
-        ) {
+        if (textureSlot->animationData->animationData[textureSlot->currentFrame][1] <= frameCounter) {
             textureSlot->frameCounter = 0;
             textureSlot->currentFrame++;
 

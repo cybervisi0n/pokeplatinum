@@ -88,12 +88,9 @@ void Easy3DAnim_Release(Easy3DAnim *anim, NNSFndAllocator *allocator)
 
 void Easy3DAnim_UpdateLooped(Easy3DAnim *anim, fx32 frameDelta)
 {
-    #ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-    if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+    if (SIM_Config_prj_60FPSFixEnabled()) {
         frameDelta = frameDelta >> 1;
     }
-    #endif
     fx32 frameCount = NNS_G3dAnmObjGetNumFrame(anim->animObj);
 
     if (frameDelta > 0) {
@@ -111,12 +108,9 @@ void Easy3DAnim_UpdateLooped(Easy3DAnim *anim, fx32 frameDelta)
 
 BOOL Easy3DAnim_Update(Easy3DAnim *anim, fx32 frameDelta)
 {
-    #ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-    if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+    if (SIM_Config_prj_60FPSFixEnabled()) {
         frameDelta = frameDelta >> 1;
     }
-    #endif
     fx32 frameCount = NNS_G3dAnmObjGetNumFrame(anim->animObj);
     BOOL finished = FALSE;
 

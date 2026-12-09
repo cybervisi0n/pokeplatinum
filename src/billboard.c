@@ -810,12 +810,9 @@ static fx32 GetAnimStartFrame(const Billboard *billboard, int animNum)
 
 static int GetAndAdvanceAnim(Billboard *billboard, fx32 numFrames)
 {
-#ifdef SDK_PORT
-    SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-    if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+    if (SIM_Config_prj_60FPSFixEnabled()) {
         numFrames = numFrames >> 1;
     }
-#endif
 
     const BillboardAnim *anim = Billboard_GetAnimAt(billboard->anims, billboard->animNum);
     return AdvanceAnim(anim, &billboard->frameNum, numFrames);

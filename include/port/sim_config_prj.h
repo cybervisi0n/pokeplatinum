@@ -25,10 +25,15 @@ BOOL SIM_Config_prj_LoadConfigFile(SIM_Config_prj_type * aConfig);
 void SIM_Config_prj_SaveConfigFile(SIM_Config_prj_type * aConfig);
 void SIM_Config_prj_init();
 SIM_Config_prj_type * SIM_Config_prj_GetConfig();
+BOOL SIM_Config_prj_60FPSFixEnabled();
 
 #ifdef __cplusplus
 }
 #endif
+
+#else  // SDK_PORT
+
+#define SIM_Config_prj_60FPSFixEnabled(...) FALSE
 
 #endif // SDK_PORT
 #endif // SIM_CONFIG_PRJ_H

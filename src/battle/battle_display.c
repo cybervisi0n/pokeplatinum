@@ -2970,20 +2970,11 @@ static void Task_ThrowTrainerBall(SysTask *task, void *data)
                 ov12_02237E0C(trainerThrowBallData->battlerData->ballRotation, 1);
                 ov12_02237E18(trainerThrowBallData->battlerData->ballRotation, x + v5[trainerThrowBallData->backSpriteIdx][animFrame][0], y + v5[trainerThrowBallData->backSpriteIdx][animFrame][1]);
 
-                #ifdef SDK_PORT
                 int maxAnimFrame = 3;
-                SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
-                if(myConfig->enable60fps && myConfig->enable60fpsSpeedFix) {
+                if(SIM_Config_prj_60FPSFixEnabled()) {
                     maxAnimFrame = 1;
                 }
-                #endif
-                if (
-                    #ifdef SDK_PORT
-                    animFrame >= maxAnimFrame
-                    #else
-                    animFrame == 3 
-                    #endif
-                    && ov12_02237890(trainerThrowBallData->battlerData->ballRotation) != 0) {
+                if (animFrame >= maxAnimFrame && ov12_02237890(trainerThrowBallData->battlerData->ballRotation) != 0) {
                     ov12_0223786C(trainerThrowBallData->battlerData->ballRotation, 0);
                     ov12_02237E30(trainerThrowBallData->battlerData->ballRotation, 1);
 
