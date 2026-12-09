@@ -145,4 +145,9 @@ BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled()
     return s_SIM_config_prj.runFromTrainerBattles;
 }
 
+BOOL SIM_Config_prj_RandomEncountersDisabled()
+{
+    return s_SIM_config_prj.disableRandomEncounters;
+}
+
 #endif //SDK_PORT

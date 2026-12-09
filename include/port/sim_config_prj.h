@@ -29,6 +29,7 @@ BOOL SIM_Config_prj_60FPSEnabled();
 BOOL SIM_Config_prj_60FPSFixEnabled();
 BOOL SIM_Config_prj_WalkThroughWallsEnabled();
 BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled();
+BOOL SIM_Config_prj_RandomEncountersDisabled();
 
 #ifdef __cplusplus
 }
@@ -40,6 +41,7 @@ BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled();
 #define SIM_Config_prj_60FPSFixEnabled(...) (FALSE)
 #define SIM_Config_prj_WalkThroughWallsEnabled(...) (FALSE)
 #define SIM_Config_prj_RunFromTrainerBattlesEnabled(...) (FALSE)
+#define SIM_Config_prj_RandomEncountersDisabled(...) (FALSE)
 
 #endif // SDK_PORT
 #endif // SIM_CONFIG_PRJ_H
