@@ -10,7 +10,7 @@ set -euxo pipefail
 case "$SKREW_SYS" in
 windows)
     SKREW_EXT=".7z"
-    EXTRACTOR="7z -x"
+    EXTRACTOR="7z x"
     ;;
 
 linux | wine)
