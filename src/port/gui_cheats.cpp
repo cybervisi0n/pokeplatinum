@@ -17,9 +17,9 @@ static void ConfigCheckBox(const char * label, bool * configVar, bool& configCha
     #endif
 }
 
-void CheatsMain(bool * openState) {
+void CheatsMain() {
     #ifndef SDK_BUILD_ORBIS
-    ImGui::Begin("Cheats", openState);
+    //ImGui::Begin("Cheats", openState);
     SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
     bool configChanged = false;
 
@@ -34,7 +34,7 @@ void CheatsMain(bool * openState) {
     }
 
 
-    ImGui::End();
+    //ImGui::End();
     #endif
 }
 }

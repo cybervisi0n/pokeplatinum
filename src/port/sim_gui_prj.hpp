@@ -3,14 +3,13 @@
 
 namespace SIM::GUI {
 
-void CheatsMain(bool * openState);
-void ConfigPrjMain(bool * openState);
+void CheatsMain();
+void ConfigPrjMain();
 void CreateItemInit();
-void CreateItemMain(bool * openState);
+void CreateItemMain();
 void CreateMonInit();
-void CreateMonMain(bool * openState);
-void MapJumpInit();
-void MapJumpMain(bool * openState);
+void CreateMonMain();
+void MapJumpMain();
 
 }
 

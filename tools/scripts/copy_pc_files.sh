@@ -26,6 +26,7 @@ else
     cp -u /ucrt64/bin/libenet-7.dll $OUTPUTDIR/libenet-7.dll
     cp -u /ucrt64/bin/libgcc_s_seh-1.dll $OUTPUTDIR/libgcc_s_seh-1.dll
     cp -u /ucrt64/bin/libstdc++-6.dll $OUTPUTDIR/libstdc++-6.dll
+    cp -u /ucrt64/bin/libbacktrace-0.dll $OUTPUTDIR/libbacktrace-0.dll
 
     # Check for SDL3 dll (used by SDL2_compat)
     # Download it if not present

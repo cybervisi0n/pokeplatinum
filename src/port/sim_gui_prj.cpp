@@ -13,17 +13,26 @@ static bool sConfigPrjOpen = false;
 static bool sCheatsOpen = false;
 static bool sMapJumpOpen = false;
 
+static void MainMenuTab(const char * title, void (*appFunc)(void)) {
+    if(ImGui::BeginTabItem(title)) {
+        if(appFunc) {
+            appFunc();
+        }
+        ImGui::EndTabItem();
+    }
+}
+
 void PrjMain() {
     #ifndef SDK_BUILD_ORBIS
-    ImGui::Text("Git rev: %s", SIM_GetProjectGitHash());
-
-    AppButton("Cheats", &sCheatsOpen, nullptr, CheatsMain);
-    AppButton("Config", &sConfigPrjOpen, nullptr, ConfigPrjMain);
-    AppButton("Gen Pokemon", &sCreateMonOpen, CreateMonInit, CreateMonMain);
-    AppButton("Gen Items", &sCreateItemOpen, CreateItemInit, CreateItemMain);
-
-    if(DEBUG_GetFieldSystem() != nullptr) {
-        AppButton("Jump to Map", &sMapJumpOpen, MapJumpInit, MapJumpMain);
+    if(ImGui::BeginTabBar("appTabBar", ImGuiTabBarFlags_FittingPolicyScroll)) {
+        MainMenuTab("Settings", ConfigPrjMain);
+        MainMenuTab("Cheats", CheatsMain);
+        MainMenuTab("PokeGen", CreateMonMain);
+        MainMenuTab("ItemGen", CreateItemMain);
+        if(DEBUG_GetFieldSystem() != nullptr) {
+            MainMenuTab("Map Jump",  MapJumpMain);
+        }
+        ImGui::EndTabBar();
     }
     #endif
 }

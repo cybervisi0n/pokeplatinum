@@ -17,9 +17,9 @@ static void ConfigCheckBox(const char * label, bool * configVar, bool& configCha
     #endif
 }
 
-void ConfigPrjMain(bool * openState) {
+void ConfigPrjMain() {
     #ifndef SDK_BUILD_ORBIS
-    ImGui::Begin("pokeplatinum Config", openState);
+    //ImGui::Begin("pokeplatinum Config", openState);
     SIM_Config_prj_type * myConfig = SIM_Config_prj_GetConfig();
     bool configChanged = false;
 
@@ -33,7 +33,7 @@ void ConfigPrjMain(bool * openState) {
     }
 
 
-    ImGui::End();
+    //ImGui::End();
     #endif
 }
 }

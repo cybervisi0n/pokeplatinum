@@ -16,6 +16,8 @@
 
 namespace SIM::GUI {
 
+static bool sInitialized = false;
+
 static std::vector<std::string> sItemNames;
 static int sItemNum = 0;
 static int sQuantity = 1;
@@ -31,12 +33,15 @@ void CreateItemInit() {
         sItemNames.push_back(std::string(itemName));
         delete itemName;
     }
+
+    sInitialized = true;
 }
 
-void CreateItemMain(bool * openState) {
+void CreateItemMain() {
     #ifndef SDK_BUILD_ORBIS
-    ImGui::Begin("Gen Items", openState);
-
+    if(!sInitialized) {
+        CreateItemInit();
+    }
     ImGui::Combo("Item", &sItemNum, [](void * vec, int idx){
         std::vector<std::string>* vector = reinterpret_cast<std::vector<std::string>*>(vec);
         if(idx < 0 || idx > vector->size()) {
@@ -51,8 +56,6 @@ void CreateItemMain(bool * openState) {
     if(ImGui::Button("Gen Items", BtnSize)) {
         GUI_CreateItem_GenItems(sItemNum, sQuantity);
     }
-
-    ImGui::End();
     #endif
 }
 }

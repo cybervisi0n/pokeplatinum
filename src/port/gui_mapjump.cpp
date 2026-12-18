@@ -22,11 +22,8 @@ static void WarpButton(const char * label, int mapId, int x, int z) {
     #endif
 }
 
-void MapJumpInit() {}
-
-void MapJumpMain(bool * openState) {
+void MapJumpMain() {
     #ifndef SDK_BUILD_ORBIS
-    ImGui::Begin("Jump to Map", openState);
     WarpButton("Jubilife City", 3, 180, 777);
     WarpButton("Oreburgh City", 45, 303, 757);
     WarpButton("Eterna City", 65, 305, 531);
@@ -48,7 +45,6 @@ void MapJumpMain(bool * openState) {
     if(ImGui::Button("Go", BtnSize)) {
         GUI_MapJump_JumpToMap(sMapId, 0, 0);
     }
-    ImGui::End();
     #endif
 }
 }

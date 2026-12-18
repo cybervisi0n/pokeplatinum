@@ -15,6 +15,8 @@
 
 namespace SIM::GUI {
 
+static bool sInitialized = false;
+
 static std::vector<std::string> sSpeciesNames;
 static int sSpeciesNum = 0;
 static int sLevel = 1;
@@ -32,11 +34,15 @@ void CreateMonInit() {
         sSpeciesNames.push_back(std::string(pokemonName));
         delete pokemonName;
     }
+
+    sInitialized = true;
 }
 
-void CreateMonMain(bool * openState) {
+void CreateMonMain() {
     #ifndef SDK_BUILD_ORBIS
-    ImGui::Begin("Gen Pokemon", openState);
+    if(!sInitialized) {
+        CreateMonInit();
+    }
 
     ImGui::Combo("Species", &sSpeciesNum, [](void * vec, int idx){
         std::vector<std::string>* vector = reinterpret_cast<std::vector<std::string>*>(vec);
@@ -60,8 +66,6 @@ void CreateMonMain(bool * openState) {
     if(ImGui::Button("Gen Pokemon", BtnSize)) {
         GUI_CreateMon_GenPokemon(sSpeciesNum, sLevel, sShiny, sPerfectIVs);
     }
-
-    ImGui::End();
     #endif
 }
 }
