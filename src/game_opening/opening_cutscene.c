@@ -44,6 +44,14 @@ enum {
     OPENING_CUTSCENE_STATE_4
 };
 
+enum {
+    OPENING_CUTSCENE_BATTLE_STATE_INITIALIZATION = 0,
+    OPENING_CUTSCENE_BATTLE_STATE_LOAD_2D,
+    OPENING_CUTSCENE_BATTLE_STATE_LOAD_3D,
+    OPENING_CUTSCENE_BATTLE_STATE_MAIN,
+    OPENING_CUTSCENE_BATTLE_STATE_END
+};
+
 typedef struct {
     NNSG3dRenderObj unk_00;
     NNSG3dResFileHeader *unk_54;
@@ -116,7 +124,7 @@ typedef struct {
     u8 unk_25D;
     fx32 unk_260;
     fx32 unk_264;
-} UnkStruct_ov77_021D37C0;
+} OpeningCutscene_BattleWork;
 
 typedef struct {
     u8 unk_00;
@@ -126,7 +134,7 @@ typedef struct {
     fx32 unk_04;
     BgConfig *unk_08;
     UnkStruct_ov77_021D5308_sub1 unk_0C;
-} UnkStruct_ov77_021D5308;
+} MountCoronetWork;
 
 typedef struct {
     enum HeapID heapID;
@@ -136,8 +144,8 @@ typedef struct {
     G3DPipelineBuffers *unk_10;
     u32 randomSeed;
     GameFreakLogoWork gameFreakLogoWork;
-    UnkStruct_ov77_021D37C0 unk_34;
-    UnkStruct_ov77_021D5308 unk_298;
+    OpeningCutscene_BattleWork battleWork;
+    MountCoronetWork mountCoronetWork;
     u8 isSkippable;
 } OpeningCutsceneWork;
 
@@ -148,10 +156,10 @@ static int OpeningCutscene_Exit(ApplicationManager *appMan, int *state);
 static BOOL OpeningCutscene_GameFreakLogo(OpeningCutsceneWork *cutsceneWork);
 static BOOL OpeningCutscene_Battle(OpeningCutsceneWork *cutsceneWork);
 static BOOL OpeningCutscene_MountCoronet(OpeningCutsceneWork *cutsceneWork);
-static void ov77_021D2AA0(void);
-static void ov77_021D2C80(void);
-static void ov77_021D2CE8(void);
-static void ov77_021D35B8(OpeningCutsceneWork *param0);
+static void OpeningCutscene_G3DSetupCallback(void);
+static void OpeningCutscene_SetWindow(void);
+static void OpeningCutscene_ResetWindow(void);
+static void OpeningCutscene_DeleteCamera(OpeningCutsceneWork *param0);
 static void ov77_021D361C(OpeningCutsceneWork *param0, BOOL param1);
 static void OpeningCutscene_GameFreakLogoInit(OpeningCutsceneWork *cutsceneWork);
 static void OpeningCutscene_GameFreakLogoLoad(GameFreakLogoWork *logoWork);
@@ -161,26 +169,26 @@ static void SysTask_CopyrightFadeIn(SysTask *task, void *taskParam);
 static void SysTask_CopyrightFadeOut(SysTask *task, void *taskParam);
 static void SysTask_GameFreakLogoFadeIn(SysTask *task, void *taskParam);
 static void SysTask_GameFreakLogoFadeIn2(SysTask *task, void *taskParam);
-static void ov77_021D34A8(OpeningCutsceneWork *cutsceneWork);
-static void ov77_021D37C0(UnkStruct_ov77_021D37C0 *param0);
-static void ov77_021D3A10(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D37C0 *param1);
-static void ov77_021D3DC4(UnkStruct_ov77_021D37C0 *param0);
-static void ov77_021D3B5C(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D37C0 *param1);
-static void ov77_021D40B8(UnkStruct_ov77_021D37C0 *param0, int param1);
-static BOOL ov77_021D40DC(UnkStruct_ov77_021D37C0 *param0, int param1);
-static void ov77_021D4188(UnkStruct_ov77_021D37C0 *param0);
-static BOOL ov77_021D4230(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D37C0 *param1, const int param2);
-static void ov77_021D4B70(UnkStruct_ov77_021D37C0 *param0);
-static void ov77_021D4BE4(UnkStruct_ov77_021D37C0 *param0);
-static void ov77_021D4C04(UnkStruct_ov77_021D37C0 *param0, int param1);
-static void ov77_021D4DC8(UnkStruct_ov77_021D37C0 *param0, int param1);
-static void ov77_021D4E90(UnkStruct_ov77_021D37C0 *param0);
-static void ov77_021D4F38(UnkStruct_ov77_021D37C0 *param0, const int param1);
-static void ov77_021D513C(OpeningCutsceneWork *param0, UnkStruct_ov77_021D37C0 *param1, int param2);
-static void ov77_021D36F8(OpeningCutsceneWork *param0);
+static void OpeningCutscene_Battle_Init(OpeningCutsceneWork *cutsceneWork);
+static void OpeningCutscene_Battle_Load2D(OpeningCutscene_BattleWork *param0);
+static void ov77_021D3A10(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *param1);
+static void ov77_021D3DC4(OpeningCutscene_BattleWork *param0);
+static void ov77_021D3B5C(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *param1);
+static void ov77_021D40B8(OpeningCutscene_BattleWork *param0, int param1);
+static BOOL OpeningCutscene_Battle_Load3DMap(OpeningCutscene_BattleWork *param0, int param1);
+static void ov77_021D4188(OpeningCutscene_BattleWork *param0);
+static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *param1, const int param2);
+static void ov77_021D4B70(OpeningCutscene_BattleWork *param0);
+static void ov77_021D4BE4(OpeningCutscene_BattleWork *param0);
+static void ov77_021D4C04(OpeningCutscene_BattleWork *param0, int param1);
+static void ov77_021D4DC8(OpeningCutscene_BattleWork *param0, int param1);
+static void ov77_021D4E90(OpeningCutscene_BattleWork *param0);
+static void ov77_021D4F38(OpeningCutscene_BattleWork *param0, const int param1);
+static void ov77_021D513C(OpeningCutsceneWork *param0, OpeningCutscene_BattleWork *param1, int param2);
+static void OpeningCutscene_Battle_End(OpeningCutsceneWork *param0);
 static void ov77_021D52C8(OpeningCutsceneWork *param0);
-static void ov77_021D5308(UnkStruct_ov77_021D5308 *param0);
-static BOOL ov77_021D5390(UnkStruct_ov77_021D5308 *param0, const int param1);
+static void ov77_021D5308(MountCoronetWork *param0);
+static BOOL ov77_021D5390(MountCoronetWork *param0, const int param1);
 static void ov77_021D5478(OpeningCutsceneWork *param0);
 
 extern const ApplicationManagerTemplate gTitleScreenAppTemplate;
@@ -255,7 +263,7 @@ static void ov77_021D25B0(void)
     GXLayers_SetBanks(&vramBanks);
 }
 
-static void ov77_021D25D0(void)
+static void OpeningCutscene_Battle_SetVramBanks(void)
 {
     GXBanks vramBanks = {
         GX_VRAM_BG_128_B,
@@ -424,7 +432,7 @@ static void ov77_021D2610(OpeningCutsceneWork *param0)
     Bg_MaskPalette(BG_LAYER_SUB_0, 0x0);
 }
 
-static void ov77_021D2724(OpeningCutsceneWork *param0)
+static void OpeningCutscene_Battle_SetupBg(OpeningCutsceneWork *param0)
 {
     param0->bgConfig = BgConfig_New(param0->heapID);
 
@@ -686,12 +694,12 @@ static void ov77_021D2828(OpeningCutsceneWork *param0)
     Bg_MaskPalette(BG_LAYER_SUB_0, 0x0);
     GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, 0);
 
-    param0->unk_34.unk_25A = 1;
+    param0->battleWork.unk_25A = 1;
 }
 
 static void ov77_021D2900(OpeningCutsceneWork *param0)
 {
-    ov77_021D35B8(param0);
+    OpeningCutscene_DeleteCamera(param0);
     ov77_021D2828(param0);
 
     {
@@ -759,7 +767,7 @@ static void ov77_021D2900(OpeningCutsceneWork *param0)
     GXLayers_EngineAToggleLayers(GX_PLANEMASK_OBJ, 1);
     GXLayers_EngineBToggleLayers(GX_PLANEMASK_OBJ, 1);
 
-    param0->unk_34.unk_25A = 2;
+    param0->battleWork.unk_25A = 2;
 }
 
 static void ov77_021D2A00(OpeningCutsceneWork *param0)
@@ -799,13 +807,13 @@ static void ov77_021D2A00(OpeningCutsceneWork *param0)
     Bg_MaskPalette(BG_LAYER_MAIN_2, 0x0);
 }
 
-static void ov77_021D2A58(OpeningCutsceneWork *param0)
+static void OpeningCutscene_Battle_Setup3D(OpeningCutsceneWork *param0)
 {
     NNSGfdTexKey v0;
     NNSGfdPlttKey v1;
     u32 v2, v3;
 
-    param0->unk_10 = G3DPipeline_Init(param0->heapID, TEXTURE_VRAM_SIZE_128K, PALETTE_VRAM_SIZE_64K, ov77_021D2AA0);
+    param0->unk_10 = G3DPipeline_Init(param0->heapID, TEXTURE_VRAM_SIZE_128K, PALETTE_VRAM_SIZE_64K, OpeningCutscene_G3DSetupCallback);
 
     v0 = NNS_GfdAllocTexVram(0x2000 * 4, 0, 0);
     v1 = NNS_GfdAllocPlttVram(0x20 * 4, 0, NNS_GFD_ALLOC_FROM_LOW);
@@ -813,7 +821,7 @@ static void ov77_021D2A58(OpeningCutsceneWork *param0)
     v3 = NNS_GfdGetPlttKeyAddr(v1);
 }
 
-static void ov77_021D2AA0(void)
+static void OpeningCutscene_G3DSetupCallback(void)
 {
     NNS_G3dGeFlushBuffer();
 
@@ -839,7 +847,7 @@ static void ov77_021D2B38(void *param0)
 {
     int v0;
     OpeningCutsceneWork *v1 = param0;
-    UnkStruct_ov77_021D37C0 *v2 = &v1->unk_34;
+    OpeningCutscene_BattleWork *v2 = &v1->battleWork;
 
     if (v2->unk_25B == 1) {
         gSystem.whichScreenIs3D = DS_SCREEN_SUB;
@@ -877,21 +885,21 @@ static void ov77_021D2B38(void *param0)
     G2S_SetWnd0Position(v2->unk_252, v2->unk_256, v2->unk_254, v2->unk_258);
 
     if (v2->unk_245 == 1) {
-        ov77_021D2C80();
+        OpeningCutscene_SetWindow();
         v2->unk_245 = 0;
     }
 
     if (v2->unk_246 == 1) {
-        ov77_021D2CE8();
+        OpeningCutscene_ResetWindow();
         v2->unk_246 = 0;
     }
 
     VramTransfer_Process();
     RenderOam_Transfer();
-    ov77_021D6E40(v1->unk_34.unk_1C);
+    ov77_021D6E40(v1->battleWork.unk_1C);
 }
 
-static void ov77_021D2C80(void)
+static void OpeningCutscene_SetWindow(void)
 {
     GX_SetVisibleWnd(GX_WNDMASK_W0);
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
@@ -901,7 +909,7 @@ static void ov77_021D2C80(void)
     G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_OBJ, 1);
 }
 
-static void ov77_021D2CE8(void)
+static void OpeningCutscene_ResetWindow(void)
 {
     GX_SetVisibleWnd(0);
     GXS_SetVisibleWnd(0);
@@ -1257,73 +1265,73 @@ static void SysTask_GameFreakLogoFadeIn2(SysTask *task, void *taskParam)
 
 static BOOL OpeningCutscene_Battle(OpeningCutsceneWork *cutsceneWork)
 {
-    u8 *v0 = &(cutsceneWork->unk_34.unk_00);
+    u8 *v0 = &(cutsceneWork->battleWork.unk_00);
 
     if (cutsceneWork->skip) {
         (*v0) = 4;
     }
 
     switch (*v0) {
-    case 0:
-        ov77_021D34A8(cutsceneWork);
+    case OPENING_CUTSCENE_BATTLE_STATE_INITIALIZATION:
+        OpeningCutscene_Battle_Init(cutsceneWork);
         (*v0)++;
         break;
-    case 1:
-        ov77_021D37C0(&cutsceneWork->unk_34);
+    case OPENING_CUTSCENE_BATTLE_STATE_LOAD_2D:
+        OpeningCutscene_Battle_Load2D(&cutsceneWork->battleWork);
         (*v0)++;
         break;
-    case 2:
-        if (ov77_021D40DC(&cutsceneWork->unk_34, 0) == 1) {
-            cutsceneWork->unk_34.unk_06 = 1;
+    case OPENING_CUTSCENE_BATTLE_STATE_LOAD_3D:
+        if (OpeningCutscene_Battle_Load3DMap(&cutsceneWork->battleWork, 0) == 1) {
+            cutsceneWork->battleWork.unk_06 = 1;
             (*v0)++;
         }
         break;
-    case 3:
-        if (ov77_021D4230(cutsceneWork, &cutsceneWork->unk_34, cutsceneWork->frameNum)) {
+    case OPENING_CUTSCENE_BATTLE_STATE_MAIN:
+        if (OpeningCutscene_Battle_Main(cutsceneWork, &cutsceneWork->battleWork, cutsceneWork->frameNum)) {
             (*v0)++;
         }
 
-        ov77_021D6020(cutsceneWork->unk_34.unk_14);
+        ov77_021D6020(cutsceneWork->battleWork.unk_14);
 
-        if (cutsceneWork->unk_34.unk_06) {
-            if (cutsceneWork->unk_34.unk_05 == 0) {
-                ov77_021D4188(&cutsceneWork->unk_34);
+        if (cutsceneWork->battleWork.unk_06) {
+            if (cutsceneWork->battleWork.unk_05 == 0) {
+                ov77_021D4188(&cutsceneWork->battleWork);
             }
         } else {
-            ov77_021D6E50(cutsceneWork->unk_34.unk_1C);
+            ov77_021D6E50(cutsceneWork->battleWork.unk_1C);
         }
         break;
-    case 4:
-        ov77_021D36F8(cutsceneWork);
+    case OPENING_CUTSCENE_BATTLE_STATE_END:
+        OpeningCutscene_Battle_End(cutsceneWork);
         return 1;
     }
 
     return 0;
 }
 
-static void ov77_021D34A8(OpeningCutsceneWork *cutsceneWork)
+static void OpeningCutscene_Battle_Init(OpeningCutsceneWork *cutsceneWork)
 {
     u8 v0;
     int v1;
     int v2;
 
-    ov77_021D25D0();
-    ov77_021D2724(cutsceneWork);
-    ov77_021D2A58(cutsceneWork);
+    OpeningCutscene_Battle_SetVramBanks();
+    OpeningCutscene_Battle_SetupBg(cutsceneWork);
+    OpeningCutscene_Battle_Setup3D(cutsceneWork);
 
     v1 = ov77_021D555C();
     v2 = ov77_021D6CB8();
 
-    cutsceneWork->unk_34.unk_14 = Heap_Alloc(HEAP_ID_OPENING, v1);
-    cutsceneWork->unk_34.unk_18 = ov77_021D6734(16);
-    cutsceneWork->unk_34.unk_1C = Heap_Alloc(HEAP_ID_OPENING, v2);
+    cutsceneWork->battleWork.unk_14 = Heap_Alloc(HEAP_ID_OPENING, v1);
+    cutsceneWork->battleWork.unk_18 = ov77_021D6734(16);
+    cutsceneWork->battleWork.unk_1C = Heap_Alloc(HEAP_ID_OPENING, v2);
 
-    memset(cutsceneWork->unk_34.unk_14, 0, v1);
-    memset(cutsceneWork->unk_34.unk_1C, 0, v2);
+    memset(cutsceneWork->battleWork.unk_14, 0, v1);
+    memset(cutsceneWork->battleWork.unk_1C, 0, v2);
 
-    cutsceneWork->unk_34.unk_08 = 4;
-    ov77_021D6CFC(cutsceneWork->unk_34.unk_1C);
-    cutsceneWork->unk_34.unk_10 = cutsceneWork->bgConfig;
+    cutsceneWork->battleWork.unk_08 = 4;
+    ov77_021D6CFC(cutsceneWork->battleWork.unk_1C);
+    cutsceneWork->battleWork.unk_10 = cutsceneWork->bgConfig;
 
     gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
     GXLayers_SwapDisplay();
@@ -1340,34 +1348,34 @@ static void ov77_021D34A8(OpeningCutsceneWork *cutsceneWork)
     SetVBlankCallback(ov77_021D2B38, (void *)cutsceneWork);
     BrightnessController_SetScreenBrightness(-16, GX_BLEND_PLANEMASK_BG3, BRIGHTNESS_MAIN_SCREEN);
 
-    cutsceneWork->unk_34.unk_02 = 1;
+    cutsceneWork->battleWork.unk_02 = 1;
 }
 
-static void ov77_021D35B8(OpeningCutsceneWork *param0)
+static void OpeningCutscene_DeleteCamera(OpeningCutsceneWork *param0)
 {
     int v0;
 
-    if (param0->unk_34.unk_04 || param0->unk_34.unk_05) {
+    if (param0->battleWork.unk_04 || param0->battleWork.unk_05) {
         Camera_ClearActive();
-        Camera_Delete(param0->unk_34.unk_20.camera);
+        Camera_Delete(param0->battleWork.unk_20.camera);
 
-        for (v0 = 0; v0 < param0->unk_34.unk_20.unk_21C; v0++) {
-            Heap_Free(param0->unk_34.unk_20.unk_0C[v0].unk_54);
+        for (v0 = 0; v0 < param0->battleWork.unk_20.unk_21C; v0++) {
+            Heap_Free(param0->battleWork.unk_20.unk_0C[v0].unk_54);
         }
 
-        param0->unk_34.unk_20.unk_21C = 0;
+        param0->battleWork.unk_20.unk_21C = 0;
 
-        Heap_Free(param0->unk_34.unk_20.unk_00);
+        Heap_Free(param0->battleWork.unk_20.unk_00);
 
-        param0->unk_34.unk_04 = 0;
-        param0->unk_34.unk_05 = 0;
+        param0->battleWork.unk_04 = 0;
+        param0->battleWork.unk_05 = 0;
     }
 }
 
 static void ov77_021D361C(OpeningCutsceneWork *param0, BOOL param1)
 {
-    if (param0->unk_34.unk_02 && (param0->bgConfig != NULL)) {
-        if (param0->unk_34.unk_25A == 0) {
+    if (param0->battleWork.unk_02 && (param0->bgConfig != NULL)) {
+        if (param0->battleWork.unk_25A == 0) {
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_MAIN_3);
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_MAIN_1);
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_MAIN_2);
@@ -1375,7 +1383,7 @@ static void ov77_021D361C(OpeningCutsceneWork *param0, BOOL param1)
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_SUB_1);
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_SUB_2);
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_SUB_3);
-        } else if (param0->unk_34.unk_25A == 1) {
+        } else if (param0->battleWork.unk_25A == 1) {
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_MAIN_3);
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_MAIN_1);
             Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_MAIN_2);
@@ -1401,44 +1409,44 @@ static void ov77_021D361C(OpeningCutsceneWork *param0, BOOL param1)
     }
 }
 
-static void ov77_021D36F8(OpeningCutsceneWork *param0)
+static void OpeningCutscene_Battle_End(OpeningCutsceneWork *cutsceneWork)
 {
     u8 v0;
 
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    ov77_021D35B8(param0);
+    OpeningCutscene_DeleteCamera(cutsceneWork);
 
-    if (param0->unk_34.unk_03) {
-        ov77_021D5BAC(param0->unk_34.unk_14);
-        param0->unk_34.unk_03 = 0;
+    if (cutsceneWork->battleWork.unk_03) {
+        ov77_021D5BAC(cutsceneWork->battleWork.unk_14);
+        cutsceneWork->battleWork.unk_03 = 0;
     }
 
-    if (param0->unk_34.unk_02) {
-        if (param0->unk_34.unk_18 != NULL) {
-            ov77_021D6760(param0->unk_34.unk_18);
-            param0->unk_34.unk_18 = NULL;
+    if (cutsceneWork->battleWork.unk_02) {
+        if (cutsceneWork->battleWork.unk_18 != NULL) {
+            ov77_021D6760(cutsceneWork->battleWork.unk_18);
+            cutsceneWork->battleWork.unk_18 = NULL;
         }
 
-        if (param0->unk_34.unk_14 != NULL) {
-            Heap_Free(param0->unk_34.unk_14);
-            param0->unk_34.unk_14 = NULL;
+        if (cutsceneWork->battleWork.unk_14 != NULL) {
+            Heap_Free(cutsceneWork->battleWork.unk_14);
+            cutsceneWork->battleWork.unk_14 = NULL;
         }
 
-        if (param0->unk_34.unk_1C != NULL) {
-            ov77_021D6E28(param0->unk_34.unk_1C);
-            Heap_Free(param0->unk_34.unk_1C);
-            param0->unk_34.unk_1C = NULL;
+        if (cutsceneWork->battleWork.unk_1C != NULL) {
+            ov77_021D6E28(cutsceneWork->battleWork.unk_1C);
+            Heap_Free(cutsceneWork->battleWork.unk_1C);
+            cutsceneWork->battleWork.unk_1C = NULL;
         }
 
-        ov77_021D361C(param0, 1);
+        ov77_021D361C(cutsceneWork, 1);
 
-        if (param0->unk_34.unk_240 != NULL) {
-            Heap_Free(param0->unk_34.unk_240);
-            param0->unk_34.unk_240 = NULL;
+        if (cutsceneWork->battleWork.unk_240 != NULL) {
+            Heap_Free(cutsceneWork->battleWork.unk_240);
+            cutsceneWork->battleWork.unk_240 = NULL;
         }
 
-        G3DPipelineBuffers_Free(param0->unk_10);
-        param0->unk_34.unk_02 = 0;
+        G3DPipelineBuffers_Free(cutsceneWork->unk_10);
+        cutsceneWork->battleWork.unk_02 = 0;
     }
 
     NNS_G3dGeFlushBuffer();
@@ -1450,7 +1458,7 @@ static void ov77_021D36F8(OpeningCutsceneWork *param0)
     SetVBlankCallback(NULL, NULL);
 }
 
-static void ov77_021D37C0(UnkStruct_ov77_021D37C0 *param0)
+static void OpeningCutscene_Battle_Load2D(OpeningCutscene_BattleWork *param0)
 {
     u8 v0;
     NARC *v1 = NARC_ctor(NARC_INDEX_DEMO__TITLE__OP_DEMO, HEAP_ID_OPENING);
@@ -1510,7 +1518,7 @@ static void ov77_021D37C0(UnkStruct_ov77_021D37C0 *param0)
     param0->unk_03 = 1;
 }
 
-static void ov77_021D3A10(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D37C0 *param1)
+static void ov77_021D3A10(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *param1)
 {
     u8 v0;
     NARC *v1;
@@ -1545,7 +1553,7 @@ static void ov77_021D3A10(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D
     NARC_dtor(v1);
 }
 
-static void ov77_021D3B5C(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D37C0 *param1)
+static void ov77_021D3B5C(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *param1)
 {
     u8 v0;
     NARC *v1;
@@ -1590,7 +1598,7 @@ static void ov77_021D3B5C(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D
     NARC_dtor(v1);
 }
 
-static void ov77_021D3D4C(OpeningCutsceneWork *param0, UnkStruct_ov77_021D37C0 *param1)
+static void ov77_021D3D4C(OpeningCutsceneWork *param0, OpeningCutscene_BattleWork *param1)
 {
     u8 v0;
     NARC *v1;
@@ -1607,7 +1615,7 @@ static void ov77_021D3D4C(OpeningCutsceneWork *param0, UnkStruct_ov77_021D37C0 *
     NARC_dtor(v1);
 }
 
-static void ov77_021D3DC4(UnkStruct_ov77_021D37C0 *param0)
+static void ov77_021D3DC4(OpeningCutscene_BattleWork *param0)
 {
     if (gSystem.whichScreenIs3D == DS_SCREEN_MAIN) {
         Bg_SetOffset(param0->unk_10, BG_LAYER_MAIN_1, 3, 0);
@@ -1642,7 +1650,7 @@ static void ov77_021D3DC4(UnkStruct_ov77_021D37C0 *param0)
     ov77_021D636C(param0->unk_14, 0);
 }
 
-static void ov77_021D3EDC(UnkStruct_ov77_021D37C0 *param0, int param1)
+static void ov77_021D3EDC(OpeningCutscene_BattleWork *param0, int param1)
 {
     param0->unk_20.unk_00 = NARC_AllocAndReadWholeMemberByIndexPair(NARC_INDEX_DEMO__TITLE__OP_DEMO, Unk_ov77_021D7458[param1], 76);
     param0->unk_20.unk_04 = NNS_G3dGetTex((NNSG3dResFileHeader *)param0->unk_20.unk_00);
@@ -1667,7 +1675,7 @@ static void ov77_021D3EDC(UnkStruct_ov77_021D37C0 *param0, int param1)
     }
 }
 
-static void ov77_021D3F24(UnkStruct_ov77_021D37C0 *param0, int param1, int param2, int param3)
+static void ov77_021D3F24(OpeningCutscene_BattleWork *param0, int param1, int param2, int param3)
 {
     u8 v0;
     NARC *v1;
@@ -1710,7 +1718,7 @@ static void ov77_021D3F24(UnkStruct_ov77_021D37C0 *param0, int param1, int param
     NARC_dtor(v1);
 }
 
-static void ov77_021D4044(UnkStruct_ov77_021D37C0 *param0, int param1)
+static void ov77_021D4044(OpeningCutscene_BattleWork *param0, int param1)
 {
     param0->unk_20.camera = Camera_Alloc(HEAP_ID_OPENING);
 
@@ -1729,7 +1737,7 @@ static void ov77_021D4044(UnkStruct_ov77_021D37C0 *param0, int param1)
     }
 }
 
-static void ov77_021D40B8(UnkStruct_ov77_021D37C0 *param0, int param1)
+static void ov77_021D40B8(OpeningCutscene_BattleWork *param0, int param1)
 {
     ov77_021D3EDC(param0, param1);
     ov77_021D3F24(param0, param1, 0, 6);
@@ -1738,7 +1746,7 @@ static void ov77_021D40B8(UnkStruct_ov77_021D37C0 *param0, int param1)
     param0->unk_04 = 1;
 }
 
-static BOOL ov77_021D40DC(UnkStruct_ov77_021D37C0 *param0, int param1)
+static BOOL OpeningCutscene_Battle_Load3DMap(OpeningCutscene_BattleWork *param0, int param1)
 {
     if (param1 == 0) {
         switch (param0->unk_09) {
@@ -1785,7 +1793,7 @@ static BOOL ov77_021D40DC(UnkStruct_ov77_021D37C0 *param0, int param1)
     return 0;
 }
 
-static void ov77_021D4188(UnkStruct_ov77_021D37C0 *param0)
+static void ov77_021D4188(OpeningCutscene_BattleWork *param0)
 {
     u8 v0;
     MtxFx33 v1 = { FX32_ONE, 0, 0, 0, FX32_ONE, 0, 0, 0, FX32_ONE };
@@ -1814,7 +1822,7 @@ static void ov77_021D4188(UnkStruct_ov77_021D37C0 *param0)
     G3_RequestSwapBuffers(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
 }
 
-static BOOL ov77_021D4230(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D37C0 *param1, const int param2)
+static BOOL OpeningCutscene_Battle_Main(OpeningCutsceneWork *cutsceneWork, OpeningCutscene_BattleWork *param1, const int param2)
 {
     u8 *v0 = &(param1->unk_01);
 
@@ -2168,7 +2176,7 @@ static BOOL ov77_021D4230(OpeningCutsceneWork *cutsceneWork, UnkStruct_ov77_021D
     return 0;
 }
 
-static void ov77_021D4B70(UnkStruct_ov77_021D37C0 *param0)
+static void ov77_021D4B70(OpeningCutscene_BattleWork *param0)
 {
     param0->unk_260 += 0x280;
     param0->unk_264 += 0x110;
@@ -2182,13 +2190,13 @@ static void ov77_021D4B70(UnkStruct_ov77_021D37C0 *param0)
     param0->unk_0C = 0;
 }
 
-static void ov77_021D4BE4(UnkStruct_ov77_021D37C0 *param0)
+static void ov77_021D4BE4(OpeningCutscene_BattleWork *param0)
 {
     Bg_ScheduleScroll(param0->unk_10, 3, 1, 16);
     Bg_ScheduleScroll(param0->unk_10, 7, 1, -16);
 }
 
-static void ov77_021D4C04(UnkStruct_ov77_021D37C0 *param0, int param1)
+static void ov77_021D4C04(OpeningCutscene_BattleWork *param0, int param1)
 {
     if (param1 == (65 * 30 - 15 - 15 - 45 - 15)) {
         G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
@@ -2229,7 +2237,7 @@ static void ov77_021D4C04(UnkStruct_ov77_021D37C0 *param0, int param1)
     }
 }
 
-static void ov77_021D4DC8(UnkStruct_ov77_021D37C0 *param0, int param1)
+static void ov77_021D4DC8(OpeningCutscene_BattleWork *param0, int param1)
 {
     int v0, v1;
 
@@ -2285,7 +2293,7 @@ static void ov77_021D4DC8(UnkStruct_ov77_021D37C0 *param0, int param1)
     }
 }
 
-static void ov77_021D4E90(UnkStruct_ov77_021D37C0 *param0)
+static void ov77_021D4E90(OpeningCutscene_BattleWork *param0)
 {
     int v0, v1;
 
@@ -2333,7 +2341,7 @@ static void ov77_021D4E90(UnkStruct_ov77_021D37C0 *param0)
     Bg_ScheduleScroll(param0->unk_10, 7, 0, v0);
 }
 
-static void ov77_021D4F38(UnkStruct_ov77_021D37C0 *param0, const int param1)
+static void ov77_021D4F38(OpeningCutscene_BattleWork *param0, const int param1)
 {
     VecFx32 v0 = { 0, 0, 0 };
 
@@ -2425,7 +2433,7 @@ static void ov77_021D4F38(UnkStruct_ov77_021D37C0 *param0, const int param1)
     }
 }
 
-static void ov77_021D513C(OpeningCutsceneWork *param0, UnkStruct_ov77_021D37C0 *param1, int param2)
+static void ov77_021D513C(OpeningCutsceneWork *param0, OpeningCutscene_BattleWork *param1, int param2)
 {
     BOOL v0;
 
@@ -2435,17 +2443,17 @@ static void ov77_021D513C(OpeningCutsceneWork *param0, UnkStruct_ov77_021D37C0 *
         break;
     case ((40 * 30 - 15) + 6):
         GF_ASSERT(IsScreenFadeDone() == TRUE);
-        ov77_021D35B8(param0);
-        ov77_021D40DC(param1, 1);
+        OpeningCutscene_DeleteCamera(param0);
+        OpeningCutscene_Battle_Load3DMap(param1, 1);
         break;
     case (((40 * 30 - 15) + 6) + 1):
-        ov77_021D40DC(param1, 1);
+        OpeningCutscene_Battle_Load3DMap(param1, 1);
         break;
     case (((40 * 30 - 15) + 6) + 2):
-        ov77_021D40DC(param1, 1);
+        OpeningCutscene_Battle_Load3DMap(param1, 1);
         break;
     case (((40 * 30 - 15) + 6) + 3):
-        v0 = ov77_021D40DC(param1, 1);
+        v0 = OpeningCutscene_Battle_Load3DMap(param1, 1);
         GF_ASSERT(v0 == 1);
         StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
         break;
@@ -2454,7 +2462,7 @@ static void ov77_021D513C(OpeningCutsceneWork *param0, UnkStruct_ov77_021D37C0 *
         break;
     case ((47 * 30 - 15) + 6):
         GF_ASSERT(IsScreenFadeDone() == TRUE);
-        ov77_021D35B8(param0);
+        OpeningCutscene_DeleteCamera(param0);
         ov77_021D40B8(param1, 2);
         StartScreenFade(FADE_MAIN_ONLY, FADE_TYPE_BRIGHTNESS_IN, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK, 4, 1, HEAP_ID_OPENING);
         break;
@@ -2463,7 +2471,7 @@ static void ov77_021D513C(OpeningCutsceneWork *param0, UnkStruct_ov77_021D37C0 *
 
 static BOOL OpeningCutscene_MountCoronet(OpeningCutsceneWork *cutsceneWork)
 {
-    u8 *v0 = &(cutsceneWork->unk_298.unk_00);
+    u8 *v0 = &(cutsceneWork->mountCoronetWork.unk_00);
 
     if (cutsceneWork->skip) {
         (*v0) = 3;
@@ -2475,11 +2483,11 @@ static BOOL OpeningCutscene_MountCoronet(OpeningCutsceneWork *cutsceneWork)
         (*v0)++;
         break;
     case 1:
-        ov77_021D5308(&cutsceneWork->unk_298);
+        ov77_021D5308(&cutsceneWork->mountCoronetWork);
         (*v0)++;
         break;
     case 2:
-        if (ov77_021D5390(&cutsceneWork->unk_298, cutsceneWork->frameNum)) {
+        if (ov77_021D5390(&cutsceneWork->mountCoronetWork, cutsceneWork->frameNum)) {
             (*v0)++;
         }
         break;
@@ -2499,17 +2507,17 @@ static void ov77_021D52C8(OpeningCutsceneWork *param0)
     ov77_021D25F0();
     ov77_021D2A00(param0);
 
-    param0->unk_298.unk_08 = param0->bgConfig;
+    param0->mountCoronetWork.unk_08 = param0->bgConfig;
 
     SetScreenColorBrightness(DS_SCREEN_MAIN, COLOR_WHITE);
     SetScreenColorBrightness(DS_SCREEN_SUB, COLOR_WHITE);
 
     G2_BlendNone();
 
-    param0->unk_298.unk_02 = 1;
+    param0->mountCoronetWork.unk_02 = 1;
 }
 
-static void ov77_021D5308(UnkStruct_ov77_021D5308 *param0)
+static void ov77_021D5308(MountCoronetWork *param0)
 {
     Graphics_LoadPalette(NARC_INDEX_DEMO__TITLE__OP_DEMO, 99, 0, 0, 0, HEAP_ID_OPENING);
     Graphics_LoadTilesToBgLayer(NARC_INDEX_DEMO__TITLE__OP_DEMO, 98, param0->unk_08, 2, 0, 0, 0, HEAP_ID_OPENING);
@@ -2527,7 +2535,7 @@ static void ov77_021D5308(UnkStruct_ov77_021D5308 *param0)
     param0->unk_03 = 1;
 }
 
-static BOOL ov77_021D5390(UnkStruct_ov77_021D5308 *param0, const int param1)
+static BOOL ov77_021D5390(MountCoronetWork *param0, const int param1)
 {
     u8 *v0 = &(param0->unk_01);
 
@@ -2571,13 +2579,13 @@ static BOOL ov77_021D5390(UnkStruct_ov77_021D5308 *param0, const int param1)
 
 static void ov77_021D5478(OpeningCutsceneWork *param0)
 {
-    if (param0->unk_298.unk_02) {
+    if (param0->mountCoronetWork.unk_02) {
         Bg_FreeTilemapBuffer(param0->bgConfig, BG_LAYER_MAIN_2);
         Heap_Free(param0->bgConfig);
-        param0->unk_298.unk_02 = 0;
+        param0->mountCoronetWork.unk_02 = 0;
     }
 
-    if (param0->unk_298.unk_03) {
-        param0->unk_298.unk_03 = 0;
+    if (param0->mountCoronetWork.unk_03) {
+        param0->mountCoronetWork.unk_03 = 0;
     }
 }
