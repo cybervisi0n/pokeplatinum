@@ -444,11 +444,7 @@ void CapsuleGraphics_OpenCapsuleSelectionMenu(BgConfig *bgConfig, Window *window
     for (int i = 0; i < ySize; i++) {
         string = MessageLoader_GetNewString(messageLoader, gSealListMenuEntries[stringIDs[i]].index);
 
-        #ifdef SDK_PORT
-        StringList_AddFromString(appMan->graphicsMan.stringList, string, (u64)gSealListMenuEntries[stringIDs[i]].func);
-        #else
-        StringList_AddFromString(appMan->graphicsMan.stringList, string, gSealListMenuEntries[stringIDs[i]].func);
-        #endif
+        StringList_AddFromString(appMan->graphicsMan.stringList, string, (uPtr)gSealListMenuEntries[stringIDs[i]].func);
         String_Free(string);
     }
 

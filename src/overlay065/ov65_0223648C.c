@@ -1750,7 +1750,7 @@ static BOOL ov65_02237BF8(UnkStruct_ov65_022367A8 *param0, UnkStruct_0207DE04 *p
     if (v0 != MENU_NOTHING_CHOSEN) {
         v1.unk_00 = param0->unk_00.unk_06;
 
-        if (v0 == 0) {
+        if (v0 == MENU_YES) {
             v1.unk_04 = 1;
 
             ov65_022376A0(param0, param0->unk_00.unk_06, heapID);
@@ -1835,7 +1835,7 @@ static BOOL ov65_02237D18(UnkStruct_ov65_022367A8 *param0, UnkStruct_0207DE04 *p
     #endif
 
     if (v0 != MENU_NOTHING_CHOSEN) {
-        if (v0 == 0) {
+        if (v0 == MENU_YES) {
             param0->unk_00.unk_05 = 11;
         } else {
             if (param1->unk_02 <= ov65_02237548(param0)) {
@@ -2023,7 +2023,7 @@ static BOOL ov65_02237F48(UnkStruct_ov65_022367A8 *param0, UnkStruct_0207DE04 *p
     #endif
 
     if (v0 != MENU_NOTHING_CHOSEN) {
-        if (v0 == 0) {
+        if (v0 == MENU_YES) {
             param0->unk_00.unk_05 = 22;
         } else {
             if (ov65_02237450(param0)) {
@@ -2074,7 +2074,7 @@ static BOOL ov65_02237FF8(UnkStruct_ov65_022367A8 *param0, UnkStruct_0207DE04 *p
     #endif
 
     if (v0 != MENU_NOTHING_CHOSEN) {
-        if (v0 == 0) {
+        if (v0 == MENU_YES) {
             param0->unk_00.unk_05 = 25;
         } else {
             if (ov65_02237450(param0)) {
@@ -2207,7 +2207,7 @@ static BOOL ov65_02238190(UnkStruct_ov65_022367A8 *param0, UnkStruct_0207DE04 *p
     #endif
 
     if (v0 != MENU_NOTHING_CHOSEN) {
-        if (v0 == 0) {
+        if (v0 == MENU_YES) {
             ov65_0223731C(param0, heapID);
 
             ov65_02237698(param0);
@@ -2603,7 +2603,7 @@ static BOOL ov65_02238660(UnkStruct_ov65_022367A8 *param0, UnkStruct_0207DE04 *p
     v0 = Menu_ProcessInputAndHandleExit(param0->unk_30.unk_240, heapID);
 
     if (v0 != MENU_NOTHING_CHOSEN) {
-        if (v0 == 0) {
+        if (v0 == MENU_YES) {
             ov65_0223731C(param0, heapID);
 
             ov65_02237698(param0);
@@ -2655,7 +2655,7 @@ static BOOL ov65_0223875C(UnkStruct_ov65_022367A8 *param0, UnkStruct_0207DE04 *p
     #endif
 
     if (v0 != MENU_NOTHING_CHOSEN) {
-        if (v0 == 0) {
+        if (v0 == MENU_YES) {
             param0->unk_00.unk_05 = 24;
         } else {
             param0->unk_00.unk_05 = 29;

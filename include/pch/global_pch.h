@@ -34,4 +34,6 @@ typedef struct {
     int z;
 } Vec32;
 
+// NOTE: uPtr was defined here by the pret project, but it was removed since it is actually defined in libntr
+
 #endif // POKEPLATINUM_GLOBAL_H

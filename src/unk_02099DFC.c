@@ -265,7 +265,7 @@ static BOOL sub_0209A0F4(UnkStruct_02099DFC *param0)
         #endif
 
         switch (v1) {
-        case 0:
+        case MENU_YES:
             param0->unk_04 = 2;
             break;
         case MENU_CANCEL:
@@ -287,7 +287,7 @@ static BOOL sub_0209A0F4(UnkStruct_02099DFC *param0)
         #endif
 
         switch (v2) {
-        case 0:
+        case MENU_YES:
             param0->unk_04 = 4;
             break;
         case MENU_CANCEL:

@@ -251,7 +251,7 @@ static u8 sGBAGameRectPalettes[] = {
 };
 
 static int sCannotMigrateMessageIDs[] = {
-    [CAN_MIGRATE] = FALSE,
+    [CAN_MIGRATE] = 0,
     [CANNOT_MIGRATE_GBA_PAK_READ_ERROR] = MigrateFromGBA_Text_ErrorReadingGBAPak,
     [CANNOT_MIGRATE_WAIT_FOR_FULL_DAY] = MigrateFromGBA_Text_FullDayHasntPassed,
     [CANNOT_MIGRATE_DIFFERENT_CONSOLE] = MigrateFromGBA_Text_DifferentDsOrInternalClockAltered,
