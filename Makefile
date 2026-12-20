@@ -181,6 +181,7 @@ setup_debug: $(BUILD)/build.ninja
 
 setup_logging: $(BUILD)/build.ninja
 	$(MESON) configure $(BUILD) -Dgdb_debugging=false -Dlogging_enabled=true
+
 setup_linux: $(BUILD)_linux/build.ninja
 	$(MESON) configure $(BUILD)_linux -Dbuild_target=linux
 
@@ -197,6 +198,7 @@ $(BUILD)/build.ninja: | $(BUILD) $(SKREW_EXE) meson $(LSFGEN_OUT)
 $(BUILD_LINUX)/build.ninja: $(ROOT_INI_LINUX) | $(BUILD_LINUX) $(SKREW_EXE) meson $(BUILD_LINUX)/lsfgen.stamp
 	$(MESON) setup \
 		-Dbuild_target=linux \
+		-Dlibntr:sim_libbacktrace_support=true \
 		--native-file=meson/$(NATIVE) \
 		--native-file=$(ROOT_INI_LINUX) \
 		--cross-file=meson/cross_pcport_linux.ini \
@@ -207,6 +209,7 @@ ifeq ($(GITHUB_CI),)
 $(BUILD_WIN64)/build.ninja: $(ROOT_INI_WIN64) | $(BUILD_WIN64) $(SKREW_EXE) meson $(BUILD_WIN64)/lsfgen.stamp
 	$(MESON) setup \
 		-Dbuild_target=win64 \
+		-Dlibntr:sim_libbacktrace_support=true \
 		--native-file=meson/$(NATIVE) \
 		--native-file=$(ROOT_INI_WIN64) \
 		--cross-file=meson/cross_pcport_win64.ini \
@@ -216,6 +219,7 @@ else
 $(BUILD_WIN64)/build.ninja: $(ROOT_INI_WIN64) | $(BUILD_WIN64) $(SKREW_EXE) meson $(BUILD_WIN64)/lsfgen.stamp
 	$(MESON) setup \
 		-Dbuild_target=win64 \
+		-Dlibntr:sim_libbacktrace_support=true \
 		-Dskip_anim_scripts=true \
 		--native-file=meson/$(NATIVE) \
 		--native-file=$(ROOT_INI_WIN64) \
