@@ -1,10 +1,10 @@
 # Pokémon Platinum PC Port
 
-This is an experimental PC port of Pokemon Platinum based on the [pret](https://github.com/pret/pokeplatinum) decompilation project. It is powered by the [libntr](https://github.com/cybervisi0n/libntr) suite, a collection of libraries that replace the NitroSDK to allow for easy porting of Nintendo DS titles.
+This is a PC port of Pokemon Platinum based on the [pret](https://github.com/pret/pokeplatinum) decompilation project. It is powered by the [libntr](https://github.com/cybervisi0n/libntr) suite, a collection of libraries that replace the NitroSDK to allow for easy porting of Nintendo DS titles.
 
 Feel free to join us on [Discord](https://discord.gg/ZgtPszuBeN) for discussion or support.
 
-It should be possible to play the game from start to finish, but there could be crashes and graphical bugs. 
+The game is fully playable from start to finish, but there may be minor graphical bugs.
 
 Generative AI/LLM shortcuts were **not** used in the creation of this project and the libntr libraries. **Pull requests or code suggestions using AI will be rejected.**
 
@@ -18,6 +18,8 @@ Generative AI/LLM shortcuts were **not** used in the creation of this project an
 * Settings menu: Press F1 or left stick on a gamepad to open
 * GBA Slot-2 Functionality
 * * Place a GBA ROM and its corresponding .sav file in the ctrdg/ folder and select the ROM using the settings menu
+* Modding support
+* * LayeredFS
 
 ## Supported Platforms
 * Linux x86_64
@@ -37,17 +39,39 @@ To run the [pre-built binaries found in the releases tab](https://github.com/cyb
 * After this has been completed once, you can launch the game simply by running main.exe.
 * Access in-game settings and debug tools by pressing the grave accent/tilde key or F1 key
 
-### Default Gamepad Controls
+## Modding Support
+libntr supports mods using its LayeredFS system. It works in a similar way to LayeredFS on Switch, where files in mod folders will load instead of the base game files.
+
+
+For example, to create a mod that replaces the sound effects and music, structure it like this:
+ * mods/
+ * * YourMod/
+ * * * data/sound/pl_sound_data.sdat
+
+When 'data/sound/pl_sound_data.sdat' is loaded by the game, the mod version will load instead.
+
+
+This has some limitations, mainly that executable code cannot be modified without recompiling from source at this time.
+
+
+From testing, the following worked well with layered fs:
+ * Randomizers
+ * Renegade Platinum
+
+
+Mods can be enabled/disabled in the ingame menu.
+
+## Default Gamepad Controls
 * ABXYLR are straightforward
 * Dpad or Left stick is bound to the DS Dpad
 * Right stick is bound to a virtual touch cursor
 * * Clicking the right stick simulates a touch
 * Clicking the left stick toggles the menu
 
-### Notes for Console Ports
+## Notes for Console Ports
 Console ports do not currently support extracting NDS ROMs. Play the PC version once to extract your ROM through the GUI, then upload the folders to your console next to the nro/eboot/executable (application, arc, etc.). The Touch Screen uses a virtual touch cursor that can be controlled with the right analog stick, simulate a touch by clicking the right stick.
 
-### Playing in other languages
+## Playing in other languages
 This project only supports the executable code of the US version (CPUE01). However, it is possible to import ROMs from other regions to get the majority of the text in the desired language. The relevant language files will be moved to the correct locations automatically during ROM extraction.
 
 ## Forking Guidelines
@@ -62,7 +86,7 @@ cybervisi0n is not affiliated with any forks of this project.
 This only requires Docker to be installed and setup on your system. The drun.sh script is used to build the docker image and run build commands in it. Build with:
 * ./drun.sh make linux
 
-The container image will automatically be built the first time this script is run.
+The container image will automatically be pulled from Docker Hub the first time this script is run. It can also be built from the Dockerfile in tools/docker/Dockerfile.
 
 ### Non-container build
 Required Packages (arch linux):
