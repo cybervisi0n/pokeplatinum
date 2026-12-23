@@ -61,6 +61,17 @@ From testing, the following worked well with layered fs:
 
 Mods can be enabled/disabled in the ingame menu.
 
+## Shader Packs
+Place shader packs in ./shaderpacks folder like so:
+ * shaderpacks/
+ * * YourShaderPack/
+ * * * default_vertex.glsl
+ * * * default_default_fragment.glsl
+ * * * default_post_process_vertex.glsl
+ * * * default_post_process_fragment.glsl
+
+See [shaderpacks](https://github.com/cybervisi0n/libntr/tree/main/shaderpacks) for an example and more info on how to make shader packs.
+
 ## Default Gamepad Controls
 * ABXYLR are straightforward
 * Dpad or Left stick is bound to the DS Dpad
