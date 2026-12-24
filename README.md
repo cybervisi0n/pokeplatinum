@@ -85,6 +85,16 @@ Console ports do not currently support extracting NDS ROMs. Play the PC version 
 ## Playing in other languages
 This project only supports the executable code of the US version (CPUE01). However, it is possible to import ROMs from other regions to get the majority of the text in the desired language. The relevant language files will be moved to the correct locations automatically during ROM extraction.
 
+## Reporting Bugs
+Please include the following when creating issues:
+ * Platform
+ * Version
+ * Description of the bug
+ * What lead up to the bug/how to reproduce it
+ * For crash reports: Windows and Linux builds generate a crash_report.txt on crash. Attach crash_report.txt to the ticket.
+
+We provide an issue template with all of these items included.
+
 ## Forking Guidelines
 You are welcome to create forks of this project, but do not publish any releases containing the compiled assets alongside PC port binaries.
 
