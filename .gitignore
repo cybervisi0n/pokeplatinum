@@ -15,6 +15,7 @@
 
 # MSys2
 /msys2/
+/msys64/
 
 # Metroskrew artifacts
 /metroskrew-*.tar.xz

@@ -47,7 +47,7 @@
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceRoot}/build_win64/main.exe",
-            "miDebuggerPath": "${workspaceRoot}/msys2/mingw64/bin/gdb.exe",
+            "miDebuggerPath": "${workspaceRoot}/msys64/mingw64/bin/gdb.exe",
             "cwd": "${workspaceRoot}/build_win64"
         }
     ]
