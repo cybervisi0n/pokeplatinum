@@ -18,6 +18,7 @@ typedef struct {
 	BOOL walkThroughWalls; // When enabled, allows the player to walk through walls
     BOOL disableRandomEncounters; // When enabled, all random encounters are turned off
     BOOL runFromTrainerBattles; // When enabled, allows running away from trainer battles
+    BOOL infiniteMining; // When enabled, mining doesn't cause the wall to collapse
 } SIM_Config_prj_type;
 
 void SIM_Config_prj_LoadDefaults(SIM_Config_prj_type * aConfig);
@@ -30,6 +31,7 @@ BOOL SIM_Config_prj_60FPSFixEnabled();
 BOOL SIM_Config_prj_WalkThroughWallsEnabled();
 BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled();
 BOOL SIM_Config_prj_RandomEncountersDisabled();
+BOOL SIM_Config_prj_InfiniteMiningEnabled();
 
 #ifdef __cplusplus
 }
@@ -42,6 +44,7 @@ BOOL SIM_Config_prj_RandomEncountersDisabled();
 #define SIM_Config_prj_WalkThroughWallsEnabled(...) (FALSE)
 #define SIM_Config_prj_RunFromTrainerBattlesEnabled(...) (FALSE)
 #define SIM_Config_prj_RandomEncountersDisabled(...) (FALSE)
+#define SIM_Config_prj_InfiniteMiningEnabled(...) (FALSE)
 
 #endif // SDK_PORT
 #endif // SIM_CONFIG_PRJ_H
