@@ -47,6 +47,10 @@ static int IniHandler(void* user, const char* section, const char* name,
     if(MATCH("Cheats", "RunFromTrainerBattles")) {
         config->runFromTrainerBattles = StringToBool(value);
     }
+
+    if(MATCH("Cheats", "InfiniteMining")) {
+        config->infiniteMining = StringToBool(value);
+    }
 }
 
 static const char * BoolToString(BOOL arg)
@@ -105,6 +109,7 @@ void SIM_Config_prj_SaveConfigFile(SIM_Config_prj_type * aConfig)
     fprintf(configFile, "WalkThroughWalls=%s\n", BoolToString(aConfig->walkThroughWalls));
     fprintf(configFile, "DisableRandomEncounters=%s\n", BoolToString(aConfig->disableRandomEncounters));
     fprintf(configFile, "RunFromTrainerBattles=%s\n", BoolToString(aConfig->runFromTrainerBattles));
+    fprintf(configFile, "InfiniteMining=%s\n", BoolToString(aConfig->infiniteMining));
 
     fclose(configFile);
 }
@@ -148,6 +153,11 @@ BOOL SIM_Config_prj_RunFromTrainerBattlesEnabled()
 BOOL SIM_Config_prj_RandomEncountersDisabled()
 {
     return s_SIM_config_prj.disableRandomEncounters;
+}
+
+BOOL SIM_Config_prj_InfiniteMiningEnabled()
+{
+    return s_SIM_config_prj.infiniteMining;
 }
 
 #endif //SDK_PORT

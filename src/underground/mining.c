@@ -21,6 +21,8 @@
 #include "underground/top_screen.h"
 #include "underground/traps.h"
 
+#include "port/sim_config_prj.h"
+
 #include "bg_window.h"
 #include "brightness_controller.h"
 #include "char_transfer.h"
@@ -2738,6 +2740,9 @@ static BOOL Mining_MainGameLoop(MiningGameContext *ctx)
 
             CommSys_SendDataFixedSize(68, &input);
 
+            if (SIM_Config_prj_InfiniteMiningEnabled()) {
+                // Do nothing
+            } else
             if (sMiningEnv->wallIntegrity > damageToWall) {
                 sMiningEnv->wallIntegrity -= damageToWall;
             } else {

@@ -26,6 +26,7 @@ void CheatsMain() {
     ConfigCheckBox("Walk Through Walls", (bool*)&myConfig->walkThroughWalls, configChanged);
     ConfigCheckBox("Disable Random Encounters", (bool*)&myConfig->disableRandomEncounters, configChanged);
     ConfigCheckBox("Run from Trainer Battles", (bool*)&myConfig->runFromTrainerBattles, configChanged);
+    ConfigCheckBox("Infinite Mining", (bool*)&myConfig->infiniteMining, configChanged);
 
 
 
