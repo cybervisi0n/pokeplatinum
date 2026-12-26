@@ -66,7 +66,7 @@ Place shader packs in ./shaderpacks folder like so:
  * shaderpacks/
  * * YourShaderPack/
  * * * default_vertex.glsl
- * * * default_default_fragment.glsl
+ * * * default_fragment.glsl
  * * * default_post_process_vertex.glsl
  * * * default_post_process_fragment.glsl
 
