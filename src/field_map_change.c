@@ -14,6 +14,7 @@
 #include "struct_defs/player_data.h"
 
 #include "field/field_system.h"
+#include "overlay005/field_bottom_screen.h"
 #include "overlay005/map_name_popup.h"
 #include "overlay005/ov5_021E135C.h"
 #include "overlay005/save_info_window.h"
@@ -169,18 +170,18 @@ static void FieldTask_FadeInFieldWarp(FieldTask *task);
 static BOOL FieldTask_StartUndergroundMapTransition(FieldTask *task, enum UGMapTransition param1);
 
 static const MapLoadMode sMapLoadMode[] = {
-#ifdef SDK_PORT
-    { 0x1, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000*2 },
-    { 0x2, TRUE, TRUE, 0x1, TRUE, FALSE, 0x10, 0xC4000*2 },
-    { 0x3, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000*2 },
-    { 0x4, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xC4000*2 },
-    { 0x1, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xA0000*2 }
+#ifdef SDK_64BIT
+    { FIELD_BOTTOM_SCREEN_POKETCH, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000*2 },
+    { FIELD_BOTTOM_SCREEN_UNDERGROUND, TRUE, TRUE, 0x1, TRUE, FALSE, 0x10, 0xC4000*2 },
+    { FIELD_BOTTOM_SCREEN_UNION_ROOM, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000*2 },
+    { FIELD_BOTTOM_SCREEN_POKETCH_UNAVAILABLE, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xC4000*2 },
+    { FIELD_BOTTOM_SCREEN_POKETCH, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xA0000*2 }
 #else
-    { 0x1, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
-    { 0x2, TRUE, TRUE, 0x1, TRUE, FALSE, 0x10, 0xC4000 },
-    { 0x3, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
-    { 0x4, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xC4000 },
-    { 0x1, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xA0000 }
+    { FIELD_BOTTOM_SCREEN_POKETCH, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
+    { FIELD_BOTTOM_SCREEN_UNDERGROUND, TRUE, TRUE, 0x1, TRUE, FALSE, 0x10, 0xC4000 },
+    { FIELD_BOTTOM_SCREEN_UNION_ROOM, FALSE, FALSE, 0x0, FALSE, TRUE, 0x0, 0xC4000 },
+    { FIELD_BOTTOM_SCREEN_POKETCH_UNAVAILABLE, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xC4000 },
+    { FIELD_BOTTOM_SCREEN_POKETCH, TRUE, TRUE, 0x0, TRUE, TRUE, 0x1, 0xA0000 }
 #endif
 };
 
@@ -415,7 +416,7 @@ static void FieldMapChange_RemoveTerrainCollisionManager(FieldSystem *fieldSyste
     GF_ASSERT(fieldSystem->terrainCollisionMan != NULL);
 
     fieldSystem->terrainCollisionMan = NULL;
-    fieldSystem->bottomScreen = 5;
+    fieldSystem->bottomScreen = FIELD_BOTTOM_SCREEN_NONE;
 
     if (fieldSystem->mapLoadMode->useSeparateTerrainAttributes) {
         TerrainAttributes_Free(fieldSystem);
