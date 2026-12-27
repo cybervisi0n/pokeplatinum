@@ -1,7 +1,7 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "struct_defs/struct_02030A80.h"
+#include "struct_defs/recorded_trainer_profile.h"
 #include "struct_defs/struct_0208C06C.h"
 
 #include "overlay062/ov62_0222F2C0.h"
@@ -15,11 +15,11 @@
 #include "heap.h"
 #include "message.h"
 #include "palette.h"
+#include "recorded_trainer_profile.h"
 #include "string_gf.h"
 #include "string_template.h"
 #include "text.h"
 #include "touch_screen.h"
-#include "unk_02030A80.h"
 
 typedef struct {
     int unk_00;
@@ -64,11 +64,11 @@ static void ov62_02247DD8(UnkStruct_0208C06C *param0, int entryID, int param2)
         StringTemplate *v2;
         String *v3;
         String *v4;
-        UnkStruct_02030A80 *v5 = param0->unk_88C[param2];
+        RecordedTrainerProfile *v5 = param0->unk_88C[param2];
 
         v2 = ov62_02231690(HEAP_ID_102);
         v0 = String_Init(255, HEAP_ID_102);
-        v3 = sub_02030B94(v5, HEAP_ID_102);
+        v3 = RecordedTrainerProfile_GetName(v5, HEAP_ID_102);
 
         ov62_022349A8(param0, v3);
         v4 = MessageLoader_GetNewString(param0->unk_14.unk_34, entryID);
@@ -182,7 +182,7 @@ static BOOL ov62_02247FFC(UnkStruct_0208C06C *param0)
         param0->unk_08++;
         break;
     default:
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         ov62_0222FB60(param0, 2);
         break;
     }
@@ -303,7 +303,7 @@ static BOOL ov62_02248324(UnkStruct_0208C06C *param0)
         Bg_ClearTilemap(param0->unk_14.unk_10, 6);
         Bg_ClearTilemap(param0->unk_14.unk_10, 3);
         Bg_ClearTilemap(param0->unk_14.unk_10, 7);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:

@@ -29,6 +29,7 @@
 #include "message.h"
 #include "palette.h"
 #include "play_time.h"
+#include "recorded_trainer_profile.h"
 #include "save_player.h"
 #include "sound_playback.h"
 #include "sprite_system.h"
@@ -38,7 +39,6 @@
 #include "touch_screen.h"
 #include "touch_screen_actions.h"
 #include "unk_02012744.h"
-#include "unk_02030A80.h"
 #include "unk_0208B284.h"
 #include "unk_0208BA78.h"
 
@@ -462,32 +462,32 @@ static void ov62_0223D160(UnkStruct_0208C06C *a0)
     Text_AddPrinterWithParamsAndColor(&r4->unk_24[1], 0, r7, 0, 0, 0xff, 0x000f0d00, 0);
     Window_ScheduleCopyToVRAM(&r4->unk_24[1]);
     String_Free(r7);
-    sp18 = sub_02030B94(r5->unk_88C[0], HEAP_ID_102);
+    sp18 = RecordedTrainerProfile_GetName(r5->unk_88C[0], HEAP_ID_102);
     ov62_022349A8(r5, sp18);
     switch (r4->unk_14) {
     case 0:
-        int sp20 = sub_02030CDC(r5->unk_88C[0]);
+        int sp20 = RecordedTrainerProfile_GetAppearance(r5->unk_88C[0]);
         r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, pl_msg_00000010_00085);
         sp1c = MessageLoader_GetNewString(r4->unk_744, ov62_02232234(sp20, 4));
         StringTemplate_SetString(r6, 0, sp1c, 0, 1, GAME_LANGUAGE);
         break;
     case 1:
-        int sp24 = sub_02030CCC(r5->unk_88C[0]);
+        int sp24 = RecordedTrainerProfile_GetBirthMonth(r5->unk_88C[0]);
         r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, pl_msg_00000010_00086);
         sp1c = String_Init(0xff, HEAP_ID_102);
         StringTemplate_SetMonthName(r6, 0, sp24);
         break;
     case 2:
-        int sp10 = sub_02030BBC(r5->unk_88C[0]);
-        int sp28 = sub_02030BEC(r5->unk_88C[0]);
+        int species = RecordedTrainerProfile_GetFavoriteSpecies(r5->unk_88C[0]);
+        int isEgg = RecordedTrainerProfile_IsFavoriteSpeciesEgg(r5->unk_88C[0]);
         r7 = MessageLoader_GetNewString(r5->unk_14.unk_34, pl_msg_00000010_00087);
-        if (sp28) {
-            sp10 = 0x1ee;
+        if (isEgg) {
+            species = SPECIES_EGG;
         }
-        if (sp10) {
+        if (species != SPECIES_NONE) {
             sp1c = String_Init(0xff, HEAP_ID_102);
             charcode_t sp2c[0xff];
-            MessageLoader_GetSpeciesName(sp10, HEAP_ID_102, sp2c);
+            MessageLoader_GetSpeciesName(species, HEAP_ID_102, sp2c);
             String_CopyChars(sp1c, sp2c);
         } else {
             sp1c = MessageLoader_GetNewString(r5->unk_14.unk_34, VsRecorder_Text_Unspecified);
@@ -664,7 +664,7 @@ static BOOL ov62_0223D644(UnkStruct_0208C06C *param0)
         Bg_SetPriority(BG_LAYER_SUB_2, 0);
         Bg_SetPriority(BG_LAYER_SUB_3, 2);
 
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
         sub_0208B9E0(param0->unk_6F0, 0);
         param0->unk_08++;
         break;
@@ -779,7 +779,7 @@ static BOOL ov62_0223D744(UnkStruct_0208C06C *param0)
         Bg_ClearTilemap(param0->unk_14.unk_10, 6);
         Bg_ClearTilemap(param0->unk_14.unk_10, 3);
         Bg_ClearTilemap(param0->unk_14.unk_10, 7);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     case 6:
@@ -929,7 +929,7 @@ static BOOL ov62_0223DD44(UnkStruct_0208C06C *param0)
         Bg_ClearTilemap(param0->unk_14.unk_10, 6);
         Bg_ClearTilemap(param0->unk_14.unk_10, 3);
         Bg_ClearTilemap(param0->unk_14.unk_10, 7);
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         param0->unk_08++;
         break;
     default:

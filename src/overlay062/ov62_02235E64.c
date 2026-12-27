@@ -130,7 +130,7 @@ static BOOL ov62_02235EBC(UnkStruct_0208C06C *param0)
         param0->unk_08++;
         break;
     default:
-        ov62_0223376C(param0, 0);
+        ov62_0223376C(param0, DS_SCREEN_MAIN);
 
         if (ov62_022300BC(param0) == 1) {
             BOOL v1 = 0;
@@ -447,17 +447,13 @@ static BOOL ov62_02236624(UnkStruct_0208C06C *param0)
         break;
     case 2:
         if (param0->unk_874 == 0) {
-            {
-                int v1;
-                int v2;
+            int resultCode;
+            sub_0202F298(param0->saveData, HEAP_ID_102, &resultCode, NULL, param0->unk_86C);
+            int v2 = ov62_022486A4(param0->saveData, param0->unk_86C);
+            BattleRecording_Free();
 
-                sub_0202F298(param0->saveData, HEAP_ID_102, &v1, NULL, param0->unk_86C);
-                v2 = ov62_022486A4(param0->saveData, param0->unk_86C);
-                BattleRecording_Free();
-
-                ov62_022339A0(param0);
-                ov62_022338A8(param0);
-            }
+            ov62_022339A0(param0);
+            ov62_022338A8(param0);
         }
 
         param0->unk_08++;
@@ -547,7 +543,7 @@ static BOOL ov62_022367B4(UnkStruct_0208C06C *param0)
         PaletteData_BlendMulti(param0->unk_14.unk_14, PLTTBUF_SUB_OBJ, 0xC, v0->unk_08, param0->unk_14.unk_44);
         break;
     case 2:
-        ov62_0223376C(param0, 1);
+        ov62_0223376C(param0, DS_SCREEN_SUB);
         ov62_02234540(param0, 1);
         ov62_0223146C(param0);
         ov62_02234540(param0, 0);
